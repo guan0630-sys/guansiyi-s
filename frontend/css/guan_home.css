@@ -1,0 +1,359 @@
+/*
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-11-30 | 大模型：DeepSeek-V4.1-Flash
+*/
+
+:root {
+  --guan_bg: #07070d;
+  --guan_red: #ec4141;
+  --guan_red_light: #ff6b6b;
+  --guan_text: #f4f4f7;
+  --guan_muted: rgba(244, 244, 247, 0.56);
+  --guan_line: rgba(255, 255, 255, 0.09);
+  --guan_card: rgba(255, 255, 255, 0.045);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body.guan_body {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--guan_bg);
+  color: var(--guan_text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.guan_body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(720px 420px at 12% -10%, rgba(236, 65, 65, 0.28), transparent 65%),
+    radial-gradient(640px 380px at 88% 8%, rgba(120, 60, 255, 0.18), transparent 70%),
+    radial-gradient(900px 520px at 50% 110%, rgba(236, 65, 65, 0.14), transparent 65%);
+}
+
+body.guan_body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(circle at 50% 40%, transparent 45%, rgba(3, 3, 8, 0.75) 100%);
+}
+
+.guan_canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.guan_header {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 28px 0 8px;
+}
+
+.guan_brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.guan_brand_icon {
+  position: relative;
+  display: inline-block;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, var(--guan_red_light), var(--guan_red) 55%, #8d1c1c);
+  box-shadow: 0 8px 26px rgba(236, 65, 65, 0.45);
+}
+
+.guan_brand_icon::after {
+  content: "";
+  position: absolute;
+  inset: 13px;
+  border-radius: 50%;
+  background: #0b0b12;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.18);
+}
+
+.guan_brand_text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+
+.guan_brand_name {
+  font-size: 17px;
+  letter-spacing: 2px;
+}
+
+.guan_brand_desc {
+  font-size: 12px;
+  color: var(--guan_muted);
+  letter-spacing: 1px;
+}
+
+.guan_badge {
+  padding: 7px 14px;
+  border: 1px solid rgba(236, 65, 65, 0.55);
+  border-radius: 999px;
+  background: rgba(236, 65, 65, 0.12);
+  color: #ffb3b3;
+  font-size: 12px;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.guan_main {
+  position: relative;
+  z-index: 2;
+  flex: 1;
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 48px 0 32px;
+}
+
+.guan_hero {
+  animation: guan_rise 0.7s ease both;
+}
+
+.guan_hero_label {
+  margin-bottom: 14px;
+  color: var(--guan_red_light);
+  font-size: 12px;
+  letter-spacing: 6px;
+}
+
+.guan_hero_title {
+  font-size: clamp(30px, 5.2vw, 52px);
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 1px;
+  background: linear-gradient(120deg, #ffffff 10%, #ffc9c9 45%, var(--guan_red) 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.guan_hero_sub {
+  margin-top: 16px;
+  color: var(--guan_muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.guan_owner {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+  margin-top: 44px;
+  animation: guan_rise 0.7s 0.1s ease both;
+}
+
+.guan_owner_item {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 20px;
+  border: 1px solid var(--guan_line);
+  border-radius: 14px;
+  background: var(--guan_card);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.25s ease, transform 0.25s ease;
+}
+
+.guan_owner_item:hover {
+  transform: translateY(-3px);
+  border-color: rgba(236, 65, 65, 0.45);
+}
+
+.guan_owner_key {
+  font-size: 12px;
+  color: var(--guan_muted);
+  letter-spacing: 2px;
+}
+
+.guan_owner_value {
+  font-size: 15px;
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.guan_nav {
+  margin-top: 56px;
+  animation: guan_rise 0.7s 0.2s ease both;
+}
+
+.guan_nav_title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 20px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+.guan_nav_title::before {
+  content: "";
+  display: inline-block;
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--guan_red);
+  box-shadow: 0 0 14px rgba(236, 65, 65, 0.8);
+}
+
+.guan_nav_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 16px;
+}
+
+.guan_nav_card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 22px 26px;
+  overflow: hidden;
+  border: 1px solid var(--guan_line);
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.07), rgba(255, 255, 255, 0.02));
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+.guan_nav_card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--guan_red), transparent);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.guan_nav_card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(236, 65, 65, 0.5);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45), 0 0 24px rgba(236, 65, 65, 0.18);
+}
+
+.guan_nav_card:hover::after {
+  opacity: 1;
+}
+
+.guan_nav_index {
+  font-size: 12px;
+  color: var(--guan_red_light);
+  letter-spacing: 3px;
+}
+
+.guan_nav_name {
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.guan_nav_desc {
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--guan_muted);
+}
+
+.guan_nav_tip {
+  margin-top: 18px;
+  font-size: 12px;
+  color: rgba(244, 244, 247, 0.35);
+  letter-spacing: 1px;
+}
+
+.guan_footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1080px, calc(100% - 48px));
+  margin: 0 auto;
+  padding: 22px 0 30px;
+  border-top: 1px solid var(--guan_line);
+  color: rgba(244, 244, 247, 0.4);
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+@keyframes guan_rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 860px) {
+  .guan_owner {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 560px) {
+  .guan_header,
+  .guan_main,
+  .guan_footer {
+    width: calc(100% - 32px);
+  }
+
+  .guan_owner {
+    grid-template-columns: 1fr;
+  }
+
+  .guan_header {
+    padding-top: 20px;
+  }
+
+  .guan_main {
+    padding-top: 34px;
+  }
+
+  .guan_footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+}
