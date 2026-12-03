@@ -592,3 +592,5 @@
 ```
 
 - 修改时间：2026-12-03
+
+> 补充说明（2026-12-03）：`guan_music` 数据库已创建，`POST /api/database/test` 的 `databaseExists` 现返回 `true`；上方早期响应示例保留为历史记录。

@@ -142,10 +142,85 @@
       });
   }
 
+  function guan_init_particles() {
+    var guan_canvas = document.getElementById('guan_banner_canvas');
+    if (!guan_canvas) {
+      return;
+    }
+    var guan_ctx = guan_canvas.getContext('2d');
+    var guan_particles = [];
+    var guan_frame = null;
+
+    function guan_resize() {
+      var guan_rect = guan_canvas.parentElement.getBoundingClientRect();
+      var guan_dpr = window.devicePixelRatio || 1;
+      guan_canvas.width = Math.floor(guan_rect.width * guan_dpr);
+      guan_canvas.height = Math.floor(guan_rect.height * guan_dpr);
+      guan_ctx.setTransform(guan_dpr, 0, 0, guan_dpr, 0, 0);
+      guan_particles = [];
+      for (var guan_i = 0; guan_i < 38; guan_i++) {
+        guan_particles.push({
+          x: Math.random() * guan_rect.width,
+          y: Math.random() * guan_rect.height,
+          vx: (Math.random() - 0.5) * 0.35,
+          vy: (Math.random() - 0.5) * 0.35,
+          r: Math.random() * 1.8 + 0.6
+        });
+      }
+    }
+
+    function guan_draw() {
+      var guan_rect = guan_canvas.parentElement.getBoundingClientRect();
+      guan_ctx.clearRect(0, 0, guan_rect.width, guan_rect.height);
+
+      guan_particles.forEach(function (guan_p1, guan_i) {
+        guan_p1.x += guan_p1.vx;
+        guan_p1.y += guan_p1.vy;
+        if (guan_p1.x < 0 || guan_p1.x > guan_rect.width) {
+          guan_p1.vx *= -1;
+        }
+        if (guan_p1.y < 0 || guan_p1.y > guan_rect.height) {
+          guan_p1.vy *= -1;
+        }
+
+        guan_ctx.beginPath();
+        guan_ctx.arc(guan_p1.x, guan_p1.y, guan_p1.r, 0, Math.PI * 2);
+        guan_ctx.fillStyle = 'rgba(255, 255, 255, 0.65)';
+        guan_ctx.fill();
+
+        for (var guan_j = guan_i + 1; guan_j < guan_particles.length; guan_j++) {
+          var guan_p2 = guan_particles[guan_j];
+          var guan_dx = guan_p1.x - guan_p2.x;
+          var guan_dy = guan_p1.y - guan_p2.y;
+          var guan_distance = Math.sqrt(guan_dx * guan_dx + guan_dy * guan_dy);
+          if (guan_distance < 92) {
+            guan_ctx.beginPath();
+            guan_ctx.moveTo(guan_p1.x, guan_p1.y);
+            guan_ctx.lineTo(guan_p2.x, guan_p2.y);
+            guan_ctx.strokeStyle = 'rgba(255, 255, 255, ' + (0.16 * (1 - guan_distance / 92)).toFixed(3) + ')';
+            guan_ctx.lineWidth = 1;
+            guan_ctx.stroke();
+          }
+        }
+      });
+
+      guan_frame = requestAnimationFrame(guan_draw);
+    }
+
+    guan_resize();
+    guan_draw();
+    window.addEventListener('resize', function () {
+      cancelAnimationFrame(guan_frame);
+      guan_resize();
+      guan_draw();
+    });
+  }
+
   document.addEventListener('DOMContentLoaded', function () {
     window.guan_init_layout('index');
     guan_render_side_auth();
     guan_init_banner();
+    guan_init_particles();
     guan_load_playlists();
     guan_load_songs();
     guan_load_artists();
