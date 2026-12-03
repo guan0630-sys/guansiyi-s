@@ -1,8 +1,18 @@
 # 依赖目录
 node_modules/
 
-# 环境变量（数据库凭据）
+# 环境变量（数据库凭据、大模型密钥）
 .env
+
+# 私有资料（含开发信息与密钥）
+.private/
+
+# 课程参考资料与截图（不进入仓库）
+docs/reference/
+
+# 规划与 IDE 临时目录
+.trae/
+.trae-html-share-packages/
 
 # 日志
 *.log
