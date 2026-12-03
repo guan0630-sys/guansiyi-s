@@ -41,7 +41,7 @@
 ```json
 {
   "username": "root",
-  "password": "12345678"
+  "password": "******"
 }
 ```
 
