@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐模仿版后台管理登录">
+  <title>后台登录 - 网易云音乐（模仿版）</title>
+  <link rel="stylesheet" href="../css/guansiyi.css">
+</head>
+<body class="guan_admin_login_page" style="font-family: 'Microsoft YaHei', 'PingFang SC', 'Helvetica Neue', Arial, sans-serif;">
+  <div class="guan_admin_login_card">
+    <h1 class="guan_auth_title">后台管理登录</h1>
+    <p class="guan_auth_sub">网易云音乐（模仿版）· 管理控制台</p>
+    <form class="guan_form" id="guan_admin_login_form">
+      <div class="guan_field">
+        <label class="guan_label" for="guan_admin_username">用户名</label>
+        <input class="guan_input" id="guan_admin_username" type="text" autocomplete="username" placeholder="请输入管理员用户名">
+      </div>
+      <div class="guan_field">
+        <label class="guan_label" for="guan_admin_password">密码</label>
+        <input class="guan_input" id="guan_admin_password" type="password" autocomplete="current-password" placeholder="请输入密码">
+      </div>
+      <div class="guan_form_error" id="guan_admin_login_error"></div>
+      <button class="guan_btn guan_btn_primary" id="guan_admin_login_submit" type="submit">登录后台</button>
+    </form>
+    <p class="guan_form_tip">演示账号：admin / admin123</p>
+    <p class="guan_auth_footer"><a class="guan_link" href="../index.html">← 返回前台首页</a></p>
+  </div>
+
+  <script src="../js/guan_common.js"></script>
+  <script src="../js/guan_admin_login.js"></script>
+</body>
+</html>

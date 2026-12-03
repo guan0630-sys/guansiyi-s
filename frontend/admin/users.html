@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐模仿版后台管理 - 用户管理">
+  <title>用户管理 - 云音乐后台</title>
+  <link rel="stylesheet" href="../css/guansiyi.css">
+</head>
+<body class="guan_body guan_admin_body">
+  <div class="guan_admin_layout">
+    <aside class="guan_admin_sidebar" id="guan_admin_sidebar"></aside>
+    <div class="guan_admin_main">
+      <div class="guan_admin_top" id="guan_admin_top"></div>
+      <div class="guan_admin_content">
+        <div class="guan_admin_toolbar">
+          <div class="guan_admin_search">
+            <input class="guan_input" id="guan_user_kw" type="text" placeholder="搜索用户名 / 昵称 / 邮箱">
+            <button class="guan_btn guan_btn_primary" id="guan_user_search" type="button">查询</button>
+          </div>
+        </div>
+
+        <div class="guan_table_wrap">
+          <table class="guan_table">
+            <thead>
+              <tr>
+                <th>头像</th>
+                <th>用户名</th>
+                <th>昵称</th>
+                <th>邮箱</th>
+                <th>角色</th>
+                <th>注册时间</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody id="guan_user_tbody">
+              <tr><td colspan="7"><div class="guan_empty">正在加载…</div></td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="guan_pagination" id="guan_user_pager"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="guan_modal guan_hidden" id="guan_user_modal">
+    <div class="guan_modal_card">
+      <div class="guan_modal_head">
+        <span>编辑用户</span>
+        <button class="guan_modal_close" id="guan_user_close" type="button" aria-label="关闭">✕</button>
+      </div>
+      <div class="guan_modal_body">
+        <form class="guan_form" id="guan_user_form" style="margin-top: 0;">
+          <input id="guan_user_id" type="hidden">
+          <div class="guan_field">
+            <label class="guan_label" for="guan_user_nickname">昵称</label>
+            <input class="guan_input" id="guan_user_nickname" type="text" placeholder="请输入昵称">
+          </div>
+          <div class="guan_field">
+            <label class="guan_label" for="guan_user_email">邮箱</label>
+            <input class="guan_input" id="guan_user_email" type="email" placeholder="请输入邮箱">
+          </div>
+          <div class="guan_field">
+            <label class="guan_label" for="guan_user_role">角色</label>
+            <select class="guan_select" id="guan_user_role">
+              <option value="user">普通用户</option>
+              <option value="admin">管理员</option>
+            </select>
+          </div>
+          <div class="guan_form_error" id="guan_user_form_error"></div>
+        </form>
+      </div>
+      <div class="guan_modal_footer">
+        <button class="guan_btn" id="guan_user_cancel" type="button">取消</button>
+        <button class="guan_btn guan_btn_primary" id="guan_user_save" type="button">保存</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/guan_common.js"></script>
+  <script src="../js/guan_admin_common.js"></script>
+  <script src="../js/guan_admin_users.js"></script>
+</body>
+</html>
