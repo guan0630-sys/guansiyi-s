@@ -1,0 +1,50 @@
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐的模仿与制作 - MySQL 数据库连接测试">
+  <title>数据库测试 - 网易云音乐（模仿版）</title>
+  <link rel="stylesheet" href="css/guansiyi.css">
+</head>
+<body class="guan_body">
+  <div id="guan_header"></div>
+
+  <main class="guan_main">
+    <div class="guan_container">
+      <div class="guan_db_wrap">
+        <div class="guan_db_card">
+          <h1 class="guan_page_title">数据库连接测试</h1>
+          <p class="guan_page_sub">输入 MySQL 用户名与密码，测试后端与数据库的连通性（后端端口 3318）。</p>
+
+          <form class="guan_form" id="guan_db_form" novalidate>
+            <div class="guan_field">
+              <label class="guan_label" for="guan_db_username">用户名</label>
+              <input class="guan_input" id="guan_db_username" name="username" type="text"
+                     value="root" placeholder="请输入数据库用户名" autocomplete="username">
+            </div>
+            <div class="guan_field">
+              <label class="guan_label" for="guan_db_password">密码</label>
+              <input class="guan_input" id="guan_db_password" name="password" type="password"
+                     value="12345678" placeholder="请输入数据库密码" autocomplete="current-password">
+            </div>
+            <div class="guan_form_error" id="guan_db_error"></div>
+            <button class="guan_btn guan_btn_primary" id="guan_db_submit" type="submit" style="width:100%;">测试连接</button>
+          </form>
+
+          <div class="guan_result guan_hidden" id="guan_result" role="status" aria-live="polite"></div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="guan_footer"></div>
+
+  <script src="js/guan_common.js"></script>
+  <script src="js/guan_database.js"></script>
+</body>
+</html>

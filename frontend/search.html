@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐的模仿与制作 - 搜索">
+  <title>搜索 - 网易云音乐（模仿版）</title>
+  <link rel="stylesheet" href="css/guansiyi.css">
+</head>
+<body class="guan_body">
+  <div id="guan_header"></div>
+
+  <main class="guan_main">
+    <div class="guan_container">
+      <div class="guan_search_head">
+        <h1 class="guan_page_title">搜索</h1>
+        <p class="guan_page_sub">输入歌曲、歌手或歌单关键词，找到你想听的音乐</p>
+        <form class="guan_search_form" id="guan_search_form">
+          <input class="guan_search_form_input" id="guan_search_kw" type="search" placeholder="搜索歌曲、歌手、歌单">
+          <button class="guan_btn guan_btn_primary" type="submit">搜索</button>
+        </form>
+      </div>
+
+      <div class="guan_category_tabs guan_hidden" id="guan_search_history" style="margin-top:16px"></div>
+
+      <div class="guan_result_bar">
+        <div class="guan_category_tabs" id="guan_search_tabs" style="margin-bottom:0">
+          <button class="guan_tab guan_is_active" type="button" data-type="song">单曲</button>
+          <button class="guan_tab" type="button" data-type="playlist">歌单</button>
+        </div>
+        <span class="guan_result_count" id="guan_result_count"></span>
+      </div>
+
+      <div id="guan_search_result">
+        <div class="guan_empty">输入关键词开始搜索</div>
+      </div>
+
+      <div class="guan_pagination" id="guan_search_pager"></div>
+    </div>
+  </main>
+
+  <div id="guan_footer"></div>
+
+  <script src="js/guan_common.js"></script>
+  <script src="js/guan_search.js"></script>
+</body>
+</html>

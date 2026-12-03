@@ -1,0 +1,62 @@
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐的模仿与制作 - 关于项目">
+  <title>关于项目 - 网易云音乐（模仿版）</title>
+  <link rel="stylesheet" href="css/guansiyi.css">
+</head>
+<body class="guan_body">
+  <div id="guan_header"></div>
+
+  <main class="guan_main">
+    <div class="guan_container">
+      <section class="guan_about_hero">
+        <h1>网易云音乐的模仿与制作</h1>
+        <p>本项目是《高级网页设计I》三级课程作业，聚焦网易云音乐 PC 端的视觉风格与核心交互。使用原生前端技术还原“云村”红黑配色与信息架构，并配套 Node.js + Express 后端与 MySQL 数据库，实现从浏览、收藏、播放到个人管理与后台维护的完整闭环。</p>
+      </section>
+
+      <section class="guan_about_grid">
+        <div class="guan_about_item">
+          <h3>项目定位</h3>
+          <p>模仿网易云音乐 PC 端的界面布局与产品逻辑，强调发现音乐、歌单推荐、歌手浏览与沉浸式听歌体验，仅用于课程学习与演示。</p>
+        </div>
+        <div class="guan_about_item">
+          <h3>技术栈</h3>
+          <p>前端使用原生 HTML、CSS、JavaScript，零框架、零 CDN；后端使用 Node.js + Express 提供 RESTful 接口；数据存储采用 MySQL，统一返回 { code, msg, data } 结构。</p>
+        </div>
+        <div class="guan_about_item">
+          <h3>功能清单</h3>
+          <p>10 个前台页面：发现音乐、歌单、歌单详情、歌手、歌曲详情、搜索、登录、注册、个人中心、关于；此外包含后台管理系统，以及基于大模型的 AI 乐评功能。</p>
+        </div>
+        <div class="guan_about_item">
+          <h3>作者信息</h3>
+          <p>关斯译 · 学号 24001010318<br>《高级网页设计I》三级项目<br>开发时间：2026 年 12 月</p>
+        </div>
+        <div class="guan_about_item">
+          <h3>开源地址</h3>
+          <p>GitHub：<a class="guan_link" href="https://github.com/guan0630-sys/guansiyi-s.git" target="_blank" rel="noopener noreferrer">https://github.com/guan0630-sys/guansiyi-s.git</a></p>
+        </div>
+        <div class="guan_about_item">
+          <h3>版权说明</h3>
+          <p>本项目为课程作业，所有音乐、封面与品牌素材版权归原作者及网易云音乐所有，仅用于学习交流，不作任何商业用途。</p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <div id="guan_footer"></div>
+
+  <script src="js/guan_common.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      window.guan_init_layout('about');
+    });
+  </script>
+</body>
+</html>

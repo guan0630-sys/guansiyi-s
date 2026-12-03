@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐的模仿与制作 - 歌单广场">
+  <title>歌单广场 - 网易云音乐（模仿版）</title>
+  <link rel="stylesheet" href="css/guansiyi.css">
+</head>
+<body class="guan_body">
+  <div id="guan_header"></div>
+
+  <main class="guan_main">
+    <div class="guan_container">
+      <div class="guan_page_head">
+        <div>
+          <h1 class="guan_page_title">歌单广场</h1>
+          <p class="guan_page_sub">按分类发现云村里的好歌单</p>
+        </div>
+      </div>
+
+      <div class="guan_category_tabs" id="guan_category_tabs">
+        <button class="guan_tab guan_is_active" type="button" data-category="">全部</button>
+      </div>
+
+      <div class="guan_grid" id="guan_playlist_grid">
+        <div class="guan_empty">正在加载歌单…</div>
+      </div>
+
+      <div class="guan_pagination" id="guan_playlist_pager"></div>
+    </div>
+  </main>
+
+  <div id="guan_footer"></div>
+
+  <script src="js/guan_common.js"></script>
+  <script src="js/guan_playlist.js"></script>
+</body>
+</html>

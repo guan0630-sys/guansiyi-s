@@ -1,0 +1,2036 @@
+/*
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  说明：全站共享样式（网易云音乐模仿项目）
+*/
+
+:root {
+  --guan_red: #ec4141;
+  --guan_red_dark: #d43c3c;
+  --guan_red_light: #ff5c5c;
+  --guan_bg: #f5f5f5;
+  --guan_card: #ffffff;
+  --guan_header: #242424;
+  --guan_header_2: #1a1a1a;
+  --guan_text: #333333;
+  --guan_text_2: #666666;
+  --guan_text_3: #999999;
+  --guan_border: #e6e6e6;
+  --guan_radius: 10px;
+  --guan_shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body.guan_body {
+  min-height: 100vh;
+  padding-bottom: 86px;
+  background: var(--guan_bg);
+  color: var(--guan_text);
+  font-family: "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Helvetica Neue", Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+}
+
+.guan_container {
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+}
+
+.guan_icon {
+  width: 18px;
+  height: 18px;
+  fill: currentColor;
+  vertical-align: middle;
+}
+
+.guan_hidden {
+  display: none !important;
+}
+
+.guan_text_muted {
+  color: var(--guan_text_3);
+}
+
+/* ========== 顶部导航 ========== */
+.guan_header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--guan_header);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.guan_header_inner {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  width: min(1200px, calc(100% - 48px));
+  height: 64px;
+  margin: 0 auto;
+}
+
+.guan_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.guan_logo_disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--guan_red);
+  color: #fff;
+}
+
+.guan_logo_disc .guan_icon {
+  width: 20px;
+  height: 20px;
+}
+
+.guan_logo_text {
+  color: #ffffff;
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.guan_logo_text small {
+  margin-left: 6px;
+  color: rgba(255, 255, 255, 0.45);
+  font-size: 11px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.guan_nav {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  flex-shrink: 0;
+}
+
+.guan_nav_link {
+  position: relative;
+  padding: 20px 2px;
+  color: #c9c9c9;
+  font-size: 14px;
+  letter-spacing: 1px;
+  transition: color 0.2s ease;
+}
+
+.guan_nav_link:hover,
+.guan_nav_link.guan_is_active {
+  color: #ffffff;
+}
+
+.guan_nav_link.guan_is_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 10px;
+  width: 18px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--guan_red);
+  transform: translateX(-50%);
+}
+
+.guan_search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  max-width: 260px;
+  height: 34px;
+  margin-left: auto;
+  padding: 0 12px;
+  border-radius: 17px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 0.2s ease;
+}
+
+.guan_search:focus-within {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.guan_search_input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #fff;
+  font-size: 13px;
+}
+
+.guan_search_input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
+}
+
+.guan_search_btn {
+  display: inline-flex;
+  border: none;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+}
+
+.guan_search_btn:hover {
+  color: #fff;
+}
+
+.guan_header_user {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.guan_user_entry {
+  color: #cfcfcf;
+  font-size: 13px;
+  transition: color 0.2s ease;
+}
+
+.guan_user_entry:hover {
+  color: #fff;
+}
+
+.guan_user_avatar_btn {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #e6e6e6;
+  cursor: pointer;
+}
+
+.guan_user_avatar {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.guan_user_name {
+  max-width: 90px;
+  overflow: hidden;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_user_menu {
+  position: absolute;
+  top: 46px;
+  right: 0;
+  z-index: 20;
+  width: 150px;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.guan_user_menu a,
+.guan_user_menu button {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: transparent;
+  color: var(--guan_text);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.guan_user_menu a:hover,
+.guan_user_menu button:hover {
+  background: #f5f5f5;
+  color: var(--guan_red);
+}
+
+/* ========== 主体与分节 ========== */
+.guan_main {
+  padding: 26px 0 40px;
+}
+
+.guan_section {
+  margin-top: 34px;
+}
+
+.guan_section_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.guan_section_title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--guan_text);
+}
+
+.guan_section_title::before {
+  content: "";
+  width: 4px;
+  height: 18px;
+  border-radius: 2px;
+  background: var(--guan_red);
+}
+
+.guan_section_more {
+  color: var(--guan_text_3);
+  font-size: 13px;
+}
+
+.guan_section_more:hover {
+  color: var(--guan_red);
+}
+
+/* ========== 首页横幅 ========== */
+.guan_home_top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 20px;
+}
+
+.guan_banner {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  border-radius: var(--guan_radius);
+  background: #ddd;
+}
+
+.guan_banner_slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(1.04);
+  transition: opacity 0.6s ease, transform 6s linear;
+}
+
+.guan_banner_slide.guan_is_active {
+  opacity: 1;
+  transform: scale(1);
+  z-index: 1;
+}
+
+.guan_banner_img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guan_banner_mask {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(0, 0, 0, 0.55) 0%, rgba(0, 0, 0, 0.1) 60%, transparent 100%);
+}
+
+.guan_banner_text {
+  position: absolute;
+  left: 40px;
+  bottom: 44px;
+  z-index: 2;
+  max-width: 460px;
+  color: #fff;
+}
+
+.guan_banner_label {
+  display: inline-block;
+  margin-bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--guan_red);
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+
+.guan_banner_title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.3;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.4);
+}
+
+.guan_banner_sub {
+  margin-top: 10px;
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.guan_banner_arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(0, 0, 0, 0.35);
+  color: #fff;
+  cursor: pointer;
+  transform: translateY(-50%);
+  transition: background 0.2s ease;
+}
+
+.guan_banner_arrow:hover {
+  background: rgba(0, 0, 0, 0.6);
+}
+
+.guan_banner_arrow.guan_is_left {
+  left: 14px;
+}
+
+.guan_banner_arrow.guan_is_right {
+  right: 14px;
+}
+
+.guan_banner_dots {
+  position: absolute;
+  right: 24px;
+  bottom: 18px;
+  z-index: 3;
+  display: flex;
+  gap: 8px;
+}
+
+.guan_banner_dot {
+  width: 8px;
+  height: 8px;
+  border: none;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  animation: guan_breath 1.8s ease-in-out infinite;
+}
+
+.guan_banner_dot.guan_is_active {
+  width: 18px;
+  border-radius: 4px;
+  background: var(--guan_red);
+}
+
+@keyframes guan_breath {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.guan_side_panel {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_side_title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.guan_side_text {
+  color: var(--guan_text_2);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.guan_side_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.guan_side_note {
+  padding-top: 12px;
+  border-top: 1px dashed var(--guan_border);
+  color: var(--guan_text_3);
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+/* ========== 按钮 ========== */
+.guan_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 18px;
+  border: 1px solid var(--guan_border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--guan_text);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.guan_btn:hover {
+  border-color: var(--guan_red);
+  color: var(--guan_red);
+}
+
+.guan_btn_primary {
+  border-color: var(--guan_red);
+  background: var(--guan_red);
+  color: #fff;
+}
+
+.guan_btn_primary:hover {
+  border-color: var(--guan_red_dark);
+  background: var(--guan_red_dark);
+  color: #fff;
+}
+
+.guan_btn_ghost {
+  border-color: rgba(255, 255, 255, 0.5);
+  background: transparent;
+  color: #fff;
+}
+
+.guan_btn_ghost:hover {
+  border-color: #fff;
+  color: #fff;
+}
+
+.guan_btn_small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.guan_btn_danger {
+  border-color: #f0c4c4;
+  color: #d33;
+}
+
+.guan_btn_danger:hover {
+  border-color: #d33;
+  background: #fff5f5;
+  color: #d33;
+}
+
+/* ========== 卡片网格 ========== */
+.guan_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(178px, 1fr));
+  gap: 22px 20px;
+}
+
+.guan_cover_card {
+  display: block;
+  color: inherit;
+}
+
+.guan_cover_wrap {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--guan_radius);
+  background: #e8e8e8;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.guan_cover_wrap::after {
+  content: "";
+  display: block;
+  padding-top: 100%;
+}
+
+.guan_cover_img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.guan_cover_card:hover .guan_cover_img {
+  transform: scale(1.06);
+}
+
+.guan_cover_play {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border: none;
+  border-radius: 50%;
+  background: var(--guan_red);
+  color: #fff;
+  opacity: 0;
+  transform: translateY(6px);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.guan_cover_card:hover .guan_cover_play {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.guan_cover_play:hover {
+  background: var(--guan_red_dark);
+}
+
+.guan_card_title {
+  display: -webkit-box;
+  margin-top: 10px;
+  overflow: hidden;
+  color: var(--guan_text);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.guan_cover_card:hover .guan_card_title {
+  color: var(--guan_red);
+}
+
+.guan_card_sub {
+  margin-top: 4px;
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+/* ========== 歌曲列表 ========== */
+.guan_song_list {
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+  overflow: hidden;
+}
+
+.guan_song_row {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 180px 70px 50px;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 18px;
+  border-bottom: 1px solid #f2f2f2;
+  cursor: default;
+  transition: background 0.18s ease;
+}
+
+.guan_song_row:last-child {
+  border-bottom: none;
+}
+
+.guan_song_row:hover {
+  background: #f7f7f7;
+}
+
+.guan_song_row.guan_is_playing {
+  background: #fff2f2;
+}
+
+.guan_song_index {
+  color: var(--guan_text_3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.guan_song_row:hover .guan_song_index {
+  color: var(--guan_red);
+}
+
+.guan_song_title_wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.guan_song_cover {
+  width: 38px;
+  height: 38px;
+  border-radius: 6px;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.guan_song_titles {
+  min-width: 0;
+}
+
+.guan_song_title {
+  overflow: hidden;
+  color: var(--guan_text);
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_song_title:hover {
+  color: var(--guan_red);
+}
+
+.guan_song_artist,
+.guan_song_album {
+  overflow: hidden;
+  color: var(--guan_text_3);
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_song_duration {
+  color: var(--guan_text_3);
+  font-size: 12px;
+  text-align: right;
+}
+
+.guan_song_play_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 1px solid var(--guan_border);
+  border-radius: 50%;
+  background: #fff;
+  color: var(--guan_text_2);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.guan_song_play_btn:hover {
+  border-color: var(--guan_red);
+  color: var(--guan_red);
+}
+
+/* ========== 歌单页 ========== */
+.guan_page_head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.guan_page_title {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.guan_page_sub {
+  margin-top: 6px;
+  color: var(--guan_text_3);
+  font-size: 13px;
+}
+
+.guan_category_tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.guan_tab {
+  padding: 7px 16px;
+  border: 1px solid var(--guan_border);
+  border-radius: 999px;
+  background: #fff;
+  color: var(--guan_text_2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.guan_tab:hover {
+  border-color: var(--guan_red);
+  color: var(--guan_red);
+}
+
+.guan_tab.guan_is_active {
+  border-color: var(--guan_red);
+  background: var(--guan_red);
+  color: #fff;
+}
+
+/* ========== 详情页 ========== */
+.guan_detail_head {
+  display: flex;
+  gap: 28px;
+  padding: 26px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_detail_cover {
+  width: 220px;
+  height: 220px;
+  border-radius: 8px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.18);
+}
+
+.guan_detail_info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.guan_detail_tag {
+  display: inline-block;
+  align-self: flex-start;
+  padding: 3px 9px;
+  border: 1px solid var(--guan_red);
+  border-radius: 4px;
+  color: var(--guan_red);
+  font-size: 12px;
+}
+
+.guan_detail_title {
+  margin-top: 12px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+}
+
+.guan_detail_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-top: 14px;
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+.guan_detail_desc {
+  display: -webkit-box;
+  margin-top: 14px;
+  overflow: hidden;
+  color: var(--guan_text_2);
+  font-size: 13px;
+  line-height: 1.8;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.guan_detail_actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 18px;
+}
+
+/* ========== 歌曲详情 ========== */
+.guan_song_hero {
+  display: flex;
+  gap: 28px;
+  padding: 30px;
+  border-radius: var(--guan_radius);
+  background: linear-gradient(135deg, #2b2b2b, #3d2626 55%, #4a2222);
+  color: #fff;
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_song_hero_cover {
+  width: 230px;
+  height: 230px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.4);
+}
+
+.guan_song_hero_info {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.guan_song_hero_label {
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.guan_song_hero_title {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.guan_song_hero_meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 13px;
+}
+
+.guan_song_hero_badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  font-size: 12px;
+}
+
+.guan_song_hero_actions {
+  display: flex;
+  gap: 10px;
+  margin-top: auto;
+  padding-top: 26px;
+}
+
+.guan_review_box {
+  margin-top: 22px;
+  padding: 24px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_review_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.guan_review_result {
+  margin-top: 18px;
+  padding: 18px;
+  border-radius: 8px;
+  background: #fafafa;
+  color: var(--guan_text_2);
+  font-size: 14px;
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+.guan_review_loading {
+  color: var(--guan_text_3);
+  font-size: 13px;
+}
+
+.guan_review_error {
+  color: #d33;
+  font-size: 13px;
+}
+
+/* ========== 歌手 ========== */
+.guan_artist_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 26px 20px;
+}
+
+.guan_artist_card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 22px 14px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.guan_artist_card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.guan_artist_avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #fff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.15);
+}
+
+.guan_artist_name {
+  margin-top: 12px;
+  font-size: 14px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.guan_artist_meta {
+  margin-top: 4px;
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+/* ========== 搜索 ========== */
+.guan_search_head {
+  padding: 26px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_search_form {
+  display: flex;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.guan_search_form_input {
+  flex: 1;
+  height: 44px;
+  padding: 0 18px;
+  border: 1px solid var(--guan_border);
+  border-radius: 22px;
+  outline: none;
+  font-size: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.guan_search_form_input:focus {
+  border-color: var(--guan_red);
+}
+
+.guan_result_bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 22px 0 14px;
+}
+
+.guan_result_count {
+  color: var(--guan_text_3);
+  font-size: 13px;
+}
+
+/* ========== 表单 / 登录注册 ========== */
+.guan_auth_page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: calc(100vh - 64px);
+  padding: 40px 0;
+  background:
+    radial-gradient(600px 300px at 20% 10%, rgba(236, 65, 65, 0.12), transparent 70%),
+    radial-gradient(500px 280px at 85% 20%, rgba(236, 65, 65, 0.08), transparent 70%),
+    var(--guan_bg);
+}
+
+.guan_auth_card {
+  width: min(420px, calc(100% - 40px));
+  padding: 36px 34px;
+  border-radius: 14px;
+  background: var(--guan_card);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+}
+
+.guan_auth_title {
+  font-size: 24px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.guan_auth_sub {
+  margin-top: 8px;
+  color: var(--guan_text_3);
+  font-size: 13px;
+  text-align: center;
+}
+
+.guan_form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 26px;
+}
+
+.guan_field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.guan_label {
+  color: var(--guan_text_2);
+  font-size: 13px;
+}
+
+.guan_input,
+.guan_textarea,
+.guan_select {
+  width: 100%;
+  padding: 11px 14px;
+  border: 1px solid var(--guan_border);
+  border-radius: 8px;
+  background: #fff;
+  color: var(--guan_text);
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.guan_input:focus,
+.guan_textarea:focus,
+.guan_select:focus {
+  border-color: var(--guan_red);
+  box-shadow: 0 0 0 3px rgba(236, 65, 65, 0.12);
+}
+
+.guan_textarea {
+  min-height: 92px;
+  resize: vertical;
+}
+
+.guan_form_error {
+  min-height: 18px;
+  color: #d33;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.guan_form_tip {
+  margin-top: 16px;
+  color: var(--guan_text_3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.guan_auth_footer {
+  margin-top: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--guan_border);
+  color: var(--guan_text_3);
+  font-size: 12px;
+  text-align: center;
+}
+
+.guan_link {
+  color: var(--guan_red);
+}
+
+/* ========== 个人中心 ========== */
+.guan_profile_head {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 28px;
+  border-radius: var(--guan_radius);
+  background: linear-gradient(120deg, #fff, #fff5f5);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_profile_avatar {
+  width: 96px;
+  height: 96px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid #fff;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.guan_profile_name {
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.guan_profile_meta {
+  margin-top: 8px;
+  color: var(--guan_text_3);
+  font-size: 13px;
+}
+
+.guan_profile_stats {
+  display: flex;
+  gap: 26px;
+  margin-top: 14px;
+}
+
+.guan_profile_stat strong {
+  display: block;
+  font-size: 18px;
+}
+
+.guan_profile_stat span {
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+.guan_profile_tabs {
+  display: flex;
+  gap: 8px;
+  margin: 26px 0 18px;
+  border-bottom: 1px solid var(--guan_border);
+}
+
+.guan_profile_tab {
+  position: relative;
+  padding: 10px 18px;
+  border: none;
+  background: transparent;
+  color: var(--guan_text_2);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.guan_profile_tab.guan_is_active {
+  color: var(--guan_text);
+  font-weight: 700;
+}
+
+.guan_profile_tab.guan_is_active::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--guan_red);
+}
+
+.guan_panel {
+  padding: 24px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_history_row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 4px;
+  border-bottom: 1px solid #f2f2f2;
+}
+
+.guan_history_row:last-child {
+  border-bottom: none;
+}
+
+.guan_empty {
+  padding: 40px 0;
+  color: var(--guan_text_3);
+  font-size: 13px;
+  text-align: center;
+}
+
+/* ========== 关于 ========== */
+.guan_about_hero {
+  padding: 46px 40px;
+  border-radius: var(--guan_radius);
+  background: linear-gradient(120deg, #2b2b2b, #442121);
+  color: #fff;
+}
+
+.guan_about_hero h1 {
+  font-size: 30px;
+}
+
+.guan_about_hero p {
+  max-width: 720px;
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 14px;
+  line-height: 2;
+}
+
+.guan_about_grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 18px;
+  margin-top: 22px;
+}
+
+.guan_about_item {
+  padding: 22px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.guan_about_item h3 {
+  font-size: 15px;
+}
+
+.guan_about_item p {
+  margin-top: 8px;
+  color: var(--guan_text_2);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+/* ========== 分页 ========== */
+.guan_pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 28px;
+}
+
+.guan_page_btn {
+  min-width: 34px;
+  height: 34px;
+  padding: 0 10px;
+  border: 1px solid var(--guan_border);
+  border-radius: 6px;
+  background: #fff;
+  color: var(--guan_text_2);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.guan_page_btn:hover:not(:disabled) {
+  border-color: var(--guan_red);
+  color: var(--guan_red);
+}
+
+.guan_page_btn.guan_is_active {
+  border-color: var(--guan_red);
+  background: var(--guan_red);
+  color: #fff;
+}
+
+.guan_page_btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.guan_page_info {
+  margin-left: 8px;
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+/* ========== 提示 ========== */
+.guan_toast_wrap {
+  position: fixed;
+  top: 84px;
+  left: 50%;
+  z-index: 999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.guan_toast {
+  min-width: 220px;
+  padding: 11px 18px;
+  border-radius: 8px;
+  background: rgba(40, 40, 40, 0.92);
+  color: #fff;
+  font-size: 13px;
+  text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  animation: guan_toast_in 0.25s ease both;
+}
+
+.guan_toast.guan_is_error {
+  background: rgba(200, 40, 40, 0.95);
+}
+
+@keyframes guan_toast_in {
+  from { opacity: 0; transform: translateY(-8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========== 底部播放器 ========== */
+.guan_player {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 200;
+  height: 72px;
+  border-top: 1px solid #e2e2e2;
+  background: #fff;
+  box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.08);
+}
+
+.guan_player_inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(320px, 480px) 170px;
+  align-items: center;
+  gap: 20px;
+  width: min(1200px, calc(100% - 40px));
+  height: 100%;
+  margin: 0 auto;
+}
+
+.guan_player_song {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.guan_player_cover {
+  width: 46px;
+  height: 46px;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #eee;
+}
+
+.guan_player_meta {
+  min-width: 0;
+}
+
+.guan_player_title {
+  overflow: hidden;
+  font-size: 13px;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_player_artist {
+  margin-top: 3px;
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+.guan_player_controls {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.guan_player_buttons {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+}
+
+.guan_player_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--guan_text_2);
+  cursor: pointer;
+  transition: color 0.2s ease, background 0.2s ease;
+}
+
+.guan_player_btn:hover {
+  background: #f2f2f2;
+  color: var(--guan_red);
+}
+
+.guan_player_btn.guan_is_main {
+  width: 40px;
+  height: 40px;
+  background: var(--guan_red);
+  color: #fff;
+}
+
+.guan_player_btn.guan_is_main:hover {
+  background: var(--guan_red_dark);
+  color: #fff;
+}
+
+.guan_player_progress_row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.guan_player_time {
+  width: 38px;
+  color: var(--guan_text_3);
+  font-size: 11px;
+  text-align: center;
+}
+
+.guan_player_progress,
+.guan_player_volume {
+  flex: 1;
+  height: 4px;
+  accent-color: var(--guan_red);
+  cursor: pointer;
+}
+
+.guan_player_volume_box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--guan_text_3);
+}
+
+/* ========== 数据库测试页 ========== */
+.guan_db_wrap {
+  display: flex;
+  justify-content: center;
+  padding: 40px 0;
+}
+
+.guan_db_card {
+  width: min(540px, 100%);
+  padding: 34px;
+  border-radius: var(--guan_radius);
+  background: var(--guan_card);
+  box-shadow: var(--guan_shadow);
+}
+
+.guan_result {
+  margin-top: 22px;
+  padding: 16px 18px;
+  border: 1px solid var(--guan_border);
+  border-radius: 8px;
+  background: #fafafa;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+.guan_result_success {
+  border-color: #b7e4c7;
+  background: #f1fbf5;
+  color: #1f7a4d;
+}
+
+.guan_result_error {
+  border-color: #f0c4c4;
+  background: #fff5f5;
+  color: #c0392b;
+}
+
+.guan_result_list {
+  margin-top: 8px;
+  padding-left: 18px;
+  color: inherit;
+  font-size: 12px;
+}
+
+/* ========== 后台管理 ========== */
+.guan_admin_body {
+  padding-bottom: 0;
+  background: #f0f2f5;
+}
+
+.guan_admin_layout {
+  display: flex;
+  min-height: 100vh;
+}
+
+.guan_admin_sidebar {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 30;
+  display: flex;
+  flex-direction: column;
+  width: 220px;
+  background: #1f1f1f;
+  color: #cfcfcf;
+}
+
+.guan_admin_logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 22px 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guan_admin_logo .guan_logo_disc {
+  width: 30px;
+  height: 30px;
+}
+
+.guan_admin_menu {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 10px;
+  gap: 4px;
+}
+
+.guan_admin_link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 6px;
+  color: #bdbdbd;
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.guan_admin_link:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #fff;
+}
+
+.guan_admin_link.guan_is_active {
+  background: var(--guan_red);
+  color: #fff;
+}
+
+.guan_admin_back {
+  margin-top: auto;
+  padding: 18px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  color: #8a8a8a;
+  font-size: 12px;
+}
+
+.guan_admin_back:hover {
+  color: #fff;
+}
+
+.guan_admin_main {
+  flex: 1;
+  min-width: 0;
+  margin-left: 220px;
+}
+
+.guan_admin_top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 62px;
+  padding: 0 28px;
+  background: #fff;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.06);
+}
+
+.guan_admin_top_title {
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.guan_admin_top_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--guan_text_2);
+  font-size: 13px;
+}
+
+.guan_admin_content {
+  padding: 26px 28px 40px;
+}
+
+.guan_admin_cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(158px, 1fr));
+  gap: 16px;
+}
+
+.guan_stat_card {
+  padding: 22px;
+  border-radius: var(--guan_radius);
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.guan_stat_label {
+  color: var(--guan_text_3);
+  font-size: 13px;
+}
+
+.guan_stat_value {
+  margin-top: 10px;
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.guan_stat_card.guan_is_red .guan_stat_value {
+  color: var(--guan_red);
+}
+
+.guan_chart_row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 18px;
+}
+
+.guan_chart_card {
+  padding: 22px;
+  border-radius: var(--guan_radius);
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.guan_chart_card h3 {
+  font-size: 15px;
+}
+
+.guan_chart_canvas {
+  display: block;
+  width: 100%;
+  height: 280px;
+  margin-top: 12px;
+}
+
+.guan_admin_toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.guan_admin_search {
+  display: flex;
+  gap: 8px;
+}
+
+.guan_admin_search .guan_input {
+  width: 240px;
+}
+
+.guan_table_wrap {
+  overflow-x: auto;
+  border-radius: var(--guan_radius);
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.guan_table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.guan_table th,
+.guan_table td {
+  padding: 13px 16px;
+  border-bottom: 1px solid #f0f0f0;
+  text-align: left;
+}
+
+.guan_table th {
+  background: #fafafa;
+  color: var(--guan_text_2);
+  font-weight: 600;
+}
+
+.guan_table tbody tr:hover {
+  background: #fafafa;
+}
+
+.guan_table_cover {
+  width: 40px;
+  height: 40px;
+  border-radius: 6px;
+  object-fit: cover;
+}
+
+.guan_table_actions {
+  display: flex;
+  gap: 8px;
+}
+
+.guan_admin_badge {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #f1f1f1;
+  color: var(--guan_text_2);
+  font-size: 12px;
+}
+
+.guan_admin_badge.guan_is_admin {
+  background: #fff0f0;
+  color: var(--guan_red);
+}
+
+.guan_admin_pager {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.guan_modal {
+  position: fixed;
+  inset: 0;
+  z-index: 500;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.guan_modal_card {
+  width: min(520px, calc(100% - 40px));
+  max-height: calc(100vh - 80px);
+  overflow-y: auto;
+  border-radius: 12px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.25);
+}
+
+.guan_modal_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 18px 22px;
+  border-bottom: 1px solid var(--guan_border);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.guan_modal_close {
+  border: none;
+  background: transparent;
+  color: var(--guan_text_3);
+  cursor: pointer;
+}
+
+.guan_modal_body {
+  padding: 22px;
+}
+
+.guan_modal_footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  padding: 16px 22px;
+  border-top: 1px solid var(--guan_border);
+}
+
+.guan_admin_login_page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f1f1f, #402020);
+}
+
+.guan_admin_login_card {
+  width: min(380px, calc(100% - 40px));
+  padding: 36px 32px;
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.4);
+}
+
+/* ========== 页脚 ========== */
+.guan_footer {
+  margin-top: 46px;
+  padding: 28px 0 30px;
+  border-top: 1px solid var(--guan_border);
+  background: #fff;
+}
+
+.guan_footer_inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: min(1200px, calc(100% - 48px));
+  margin: 0 auto;
+  color: var(--guan_text_3);
+  font-size: 12px;
+}
+
+.guan_footer_links {
+  display: flex;
+  gap: 16px;
+}
+
+.guan_footer_links a:hover {
+  color: var(--guan_red);
+}
+
+/* ========== 响应式 ========== */
+@media (max-width: 1080px) {
+  .guan_home_top {
+    grid-template-columns: 1fr;
+  }
+
+  .guan_side_panel {
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .guan_side_actions {
+    margin-top: 0;
+  }
+
+  .guan_chart_row {
+    grid-template-columns: 1fr;
+  }
+
+  .guan_song_row {
+    grid-template-columns: 44px minmax(0, 1fr) 150px 60px;
+  }
+
+  .guan_song_album {
+    display: none;
+  }
+}
+
+@media (max-width: 860px) {
+  .guan_header_inner {
+    gap: 14px;
+  }
+
+  .guan_nav {
+    gap: 12px;
+  }
+
+  .guan_nav_link {
+    font-size: 13px;
+  }
+
+  .guan_search {
+    max-width: 170px;
+  }
+
+  .guan_detail_head,
+  .guan_song_hero {
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .guan_detail_tag {
+    align-self: center;
+  }
+
+  .guan_detail_actions,
+  .guan_song_hero_actions {
+    justify-content: center;
+  }
+
+  .guan_player_inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .guan_player_volume_box {
+    display: none;
+  }
+
+  .guan_admin_sidebar {
+    width: 178px;
+  }
+
+  .guan_admin_main {
+    margin-left: 178px;
+  }
+}
+
+@media (max-width: 640px) {
+  .guan_container,
+  .guan_header_inner,
+  .guan_footer_inner {
+    width: calc(100% - 28px);
+  }
+
+  .guan_nav,
+  .guan_logo_text small {
+    display: none;
+  }
+
+  .guan_search {
+    max-width: none;
+  }
+
+  .guan_banner {
+    height: 220px;
+  }
+
+  .guan_banner_title {
+    font-size: 22px;
+  }
+
+  .guan_banner_text {
+    left: 22px;
+    bottom: 26px;
+  }
+
+  .guan_song_row {
+    grid-template-columns: 36px minmax(0, 1fr) 54px;
+    padding: 8px 12px;
+  }
+
+  .guan_song_artist,
+  .guan_song_album,
+  .guan_song_duration {
+    display: none;
+  }
+
+  .guan_player_inner {
+    grid-template-columns: 1fr;
+  }
+
+  .guan_player_controls {
+    display: none;
+  }
+
+  .guan_admin_sidebar {
+    display: none;
+  }
+
+  .guan_admin_main {
+    margin-left: 0;
+  }
+}

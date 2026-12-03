@@ -1,0 +1,63 @@
+<!--
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+-->
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="网易云音乐的模仿与制作 - 个人中心">
+  <title>个人中心 - 网易云音乐（模仿版）</title>
+  <link rel="stylesheet" href="css/guansiyi.css">
+</head>
+<body class="guan_body">
+  <div id="guan_header"></div>
+
+  <main class="guan_main">
+    <div class="guan_container">
+      <section class="guan_profile_head" id="guan_profile_head">
+        <div class="guan_empty">正在加载个人信息…</div>
+      </section>
+
+      <div class="guan_profile_tabs" id="guan_profile_tabs">
+        <button class="guan_profile_tab guan_is_active" type="button" data-tab="favorites">我的收藏</button>
+        <button class="guan_profile_tab" type="button" data-tab="history">播放历史</button>
+        <button class="guan_profile_tab" type="button" data-tab="settings">账号设置</button>
+      </div>
+
+      <section class="guan_panel" id="guan_panel_favorites" data-panel="favorites">
+        <div class="guan_empty">正在加载收藏…</div>
+      </section>
+
+      <section class="guan_panel guan_hidden" id="guan_panel_history" data-panel="history">
+        <div class="guan_empty">正在加载播放历史…</div>
+      </section>
+
+      <section class="guan_panel guan_hidden" id="guan_panel_settings" data-panel="settings">
+        <form class="guan_form" id="guan_settings_form" novalidate>
+          <div class="guan_field">
+            <label class="guan_label" for="guan_setting_nickname">昵称</label>
+            <input class="guan_input" id="guan_setting_nickname" type="text" maxlength="20" placeholder="请输入昵称">
+          </div>
+          <div class="guan_field">
+            <label class="guan_label" for="guan_setting_email">邮箱</label>
+            <input class="guan_input" id="guan_setting_email" type="email" placeholder="请输入邮箱">
+          </div>
+          <div class="guan_field">
+            <label class="guan_label" for="guan_setting_avatar">头像地址</label>
+            <input class="guan_input" id="guan_setting_avatar" type="text" placeholder="/images/avatars/user-1.svg">
+          </div>
+          <div class="guan_form_error" id="guan_settings_error"></div>
+          <button class="guan_btn guan_btn_primary" id="guan_settings_submit" type="submit" style="align-self:flex-start;">保存修改</button>
+        </form>
+      </section>
+    </div>
+  </main>
+
+  <div id="guan_footer"></div>
+
+  <script src="js/guan_common.js"></script>
+  <script src="js/guan_profile.js"></script>
+</body>
+</html>
