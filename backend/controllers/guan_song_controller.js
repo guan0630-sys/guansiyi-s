@@ -99,10 +99,18 @@ exports.guan_detail = async (req, res) => {
     }
 
     const guan_song = guan_map_song(guan_rows[0]);
-    const [guan_related_rows] = await guan_pool.query(
+    let [guan_related_rows] = await guan_pool.query(
       GUAN_SONG_SELECT + ' WHERE s.guan_artist_id = ? AND s.guan_id <> ? ORDER BY s.guan_play_count DESC LIMIT 4',
       [guan_song.artistId, guan_song.id]
     );
+
+    // 同歌手作品不足时，用热门歌曲补足相关推荐
+    if (!guan_related_rows.length) {
+      [guan_related_rows] = await guan_pool.query(
+        GUAN_SONG_SELECT + ' WHERE s.guan_id <> ? ORDER BY s.guan_play_count DESC LIMIT 4',
+        [guan_song.id]
+      );
+    }
 
     guan_ok(res, { song: guan_song, related: guan_related_rows.map(guan_map_song) });
   } catch (guan_error) {

@@ -22,6 +22,7 @@
             <input class="guan_input" id="guan_user_kw" type="text" placeholder="搜索用户名 / 昵称 / 邮箱">
             <button class="guan_btn guan_btn_primary" id="guan_user_search" type="button">查询</button>
           </div>
+          <button class="guan_btn guan_btn_primary" id="guan_user_add" type="button">新增用户</button>
         </div>
 
         <div class="guan_table_wrap">
@@ -51,12 +52,20 @@
   <div class="guan_modal guan_hidden" id="guan_user_modal">
     <div class="guan_modal_card">
       <div class="guan_modal_head">
-        <span>编辑用户</span>
+        <span id="guan_user_modal_title">编辑用户</span>
         <button class="guan_modal_close" id="guan_user_close" type="button" aria-label="关闭">✕</button>
       </div>
       <div class="guan_modal_body">
         <form class="guan_form" id="guan_user_form" style="margin-top: 0;">
           <input id="guan_user_id" type="hidden">
+          <div class="guan_field guan_hidden" id="guan_user_username_field">
+            <label class="guan_label" for="guan_user_username">用户名</label>
+            <input class="guan_input" id="guan_user_username" type="text" placeholder="3-20 位字母、数字或下划线">
+          </div>
+          <div class="guan_field guan_hidden" id="guan_user_password_field">
+            <label class="guan_label" for="guan_user_password">初始密码</label>
+            <input class="guan_input" id="guan_user_password" type="password" placeholder="至少 6 位">
+          </div>
           <div class="guan_field">
             <label class="guan_label" for="guan_user_nickname">昵称</label>
             <input class="guan_input" id="guan_user_nickname" type="text" placeholder="请输入昵称">

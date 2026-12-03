@@ -42,6 +42,7 @@
       + '<h2 class="guan_section_title">AI 乐评</h2>'
       + '</div>'
       + '<div class="guan_review_loading guan_hidden" id="guan_ai_loading">AI 正在谱写乐评，请稍候…</div>'
+      + '<div class="guan_review_result" id="guan_ai_hint">点击「生成 AI 乐评」，让大模型为这首歌写一段乐评。</div>'
       + '<div class="guan_review_result guan_hidden" id="guan_ai_result"></div>'
       + '<div class="guan_review_error guan_hidden" id="guan_ai_error"></div>'
       + '</div>';
@@ -115,10 +116,14 @@
     var guan_loading = document.getElementById('guan_ai_loading');
     var guan_result = document.getElementById('guan_ai_result');
     var guan_error_box = document.getElementById('guan_ai_error');
+    var guan_hint = document.getElementById('guan_ai_hint');
 
     guan_btn.disabled = true;
     guan_btn.textContent = '生成中…';
     guan_loading.classList.remove('guan_hidden');
+    if (guan_hint) {
+      guan_hint.classList.add('guan_hidden');
+    }
     guan_result.classList.add('guan_hidden');
     guan_result.textContent = '';
     guan_error_box.classList.add('guan_hidden');

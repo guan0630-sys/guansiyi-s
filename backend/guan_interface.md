@@ -534,6 +534,18 @@
 
 - 修改时间：2026-12-03
 
+### POST /api/admin/users
+
+- 请求参数：`username`（必填）、`password`（必填，至少 6 位）、`nickname`、`email`、`role`（`user` / `admin`）
+- 请求示例：
+
+```json
+{ "username": "guan_new_user", "password": "123456", "nickname": "新增用户", "email": "new@guan.music", "role": "user" }
+```
+
+- 响应示例：`{ "code": 0, "msg": "新增用户成功", "data": { "id": 11 } }`
+- 修改时间：2026-12-03
+
 ### PUT /api/admin/users/:id
 
 - 请求参数：路径参数 `id`；Body 可传 `nickname/email/role`（`role` 为 `user` / `admin`）

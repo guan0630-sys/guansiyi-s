@@ -3,6 +3,7 @@
  * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
  */
 const guan_pool = require('../config/guan_db');
+const bcrypt = require('bcryptjs');
 const { guan_ok, guan_fail } = require('../utils/guan_response');
 
 const GUAN_ADMIN_SONG_SELECT = `
@@ -336,6 +337,46 @@ exports.guan_users = async (req, res) => {
   } catch (guan_error) {
     console.error('[guan] 后台用户列表失败：', guan_error.message);
     guan_fail(res, '获取用户列表失败');
+  }
+};
+
+// 新增用户
+exports.guan_create_user = async (req, res) => {
+  try {
+    const guan_username = (req.body.username || '').trim();
+    const guan_password = req.body.password || '';
+    const guan_nickname = (req.body.nickname || guan_username).trim();
+    const guan_email = (req.body.email || '').trim();
+    const guan_role = req.body.role === 'admin' ? 'admin' : 'user';
+
+    if (!/^[a-zA-Z0-9_]{3,20}$/.test(guan_username)) {
+      guan_fail(res, '用户名需为 3-20 位字母、数字或下划线');
+      return;
+    }
+    if (guan_password.length < 6 || guan_password.length > 30) {
+      guan_fail(res, '密码长度需为 6-30 位');
+      return;
+    }
+    if (guan_email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(guan_email)) {
+      guan_fail(res, '邮箱格式不正确');
+      return;
+    }
+
+    const [guan_exists] = await guan_pool.query('SELECT guan_id FROM guan_user WHERE guan_username = ?', [guan_username]);
+    if (guan_exists.length) {
+      guan_fail(res, '用户名已存在');
+      return;
+    }
+
+    const [guan_result] = await guan_pool.query(
+      `INSERT INTO guan_user (guan_username, guan_password_hash, guan_nickname, guan_avatar, guan_email, guan_role)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [guan_username, bcrypt.hashSync(guan_password, 10), guan_nickname, '/images/avatars/user-2.svg', guan_email, guan_role]
+    );
+    guan_ok(res, { id: guan_result.insertId }, '新增用户成功');
+  } catch (guan_error) {
+    console.error('[guan] 新增用户失败：', guan_error.message);
+    guan_fail(res, '新增用户失败');
   }
 };
 

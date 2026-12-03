@@ -57,6 +57,7 @@ guan_router.post('/admin/playlists', guan_auth.guan_require_admin, guan_admin_co
 guan_router.put('/admin/playlists/:id', guan_auth.guan_require_admin, guan_admin_controller.guan_update_playlist);
 guan_router.delete('/admin/playlists/:id', guan_auth.guan_require_admin, guan_admin_controller.guan_delete_playlist);
 guan_router.get('/admin/users', guan_auth.guan_require_admin, guan_admin_controller.guan_users);
+guan_router.post('/admin/users', guan_auth.guan_require_admin, guan_admin_controller.guan_create_user);
 guan_router.put('/admin/users/:id', guan_auth.guan_require_admin, guan_admin_controller.guan_update_user);
 guan_router.delete('/admin/users/:id', guan_auth.guan_require_admin, guan_admin_controller.guan_delete_user);
 guan_router.get('/admin/stats/overview', guan_auth.guan_require_admin, guan_stats_controller.guan_overview);

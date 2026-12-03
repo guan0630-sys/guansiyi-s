@@ -93,12 +93,29 @@
       });
   }
 
+  function guan_open_create() {
+    guan_form_error.textContent = '';
+    document.getElementById('guan_user_modal_title').textContent = '新增用户';
+    document.getElementById('guan_user_id').value = '';
+    document.getElementById('guan_user_username').value = '';
+    document.getElementById('guan_user_password').value = '';
+    document.getElementById('guan_user_nickname').value = '';
+    document.getElementById('guan_user_email').value = '';
+    document.getElementById('guan_user_role').value = 'user';
+    document.getElementById('guan_user_username_field').classList.remove('guan_hidden');
+    document.getElementById('guan_user_password_field').classList.remove('guan_hidden');
+    window.guan_admin_show_modal(guan_modal);
+  }
+
   function guan_open_edit(guan_id) {
     var guan_user = guan_find_user(guan_id);
     if (!guan_user) {
       return;
     }
     guan_form_error.textContent = '';
+    document.getElementById('guan_user_modal_title').textContent = '编辑用户';
+    document.getElementById('guan_user_username_field').classList.add('guan_hidden');
+    document.getElementById('guan_user_password_field').classList.add('guan_hidden');
     document.getElementById('guan_user_id').value = guan_user.id;
     document.getElementById('guan_user_nickname').value = guan_user.nickname || '';
     document.getElementById('guan_user_email').value = guan_user.email || '';
@@ -112,11 +129,23 @@
 
   function guan_save_user() {
     var guan_id = document.getElementById('guan_user_id').value;
+    var guan_username = document.getElementById('guan_user_username').value.trim();
+    var guan_password = document.getElementById('guan_user_password').value;
     var guan_nickname = document.getElementById('guan_user_nickname').value.trim();
     var guan_email = document.getElementById('guan_user_email').value.trim();
     var guan_role = document.getElementById('guan_user_role').value;
 
     guan_form_error.textContent = '';
+    if (!guan_id) {
+      if (!/^[a-zA-Z0-9_]{3,20}$/.test(guan_username)) {
+        guan_form_error.textContent = '用户名需为 3-20 位字母、数字或下划线';
+        return;
+      }
+      if (guan_password.length < 6) {
+        guan_form_error.textContent = '初始密码至少 6 位';
+        return;
+      }
+    }
     if (!guan_nickname) {
       guan_form_error.textContent = '请输入昵称';
       return;
@@ -126,19 +155,25 @@
       return;
     }
 
+    var guan_url = guan_id ? '/api/admin/users/' + encodeURIComponent(guan_id) : '/api/admin/users';
+    var guan_method = guan_id ? 'PUT' : 'POST';
+    var guan_body = guan_id
+      ? { nickname: guan_nickname, email: guan_email, role: guan_role }
+      : { username: guan_username, password: guan_password, nickname: guan_nickname, email: guan_email, role: guan_role };
+
     guan_save_btn.disabled = true;
     guan_save_btn.textContent = '保存中…';
 
-    window.guan_request('/api/admin/users/' + encodeURIComponent(guan_id), {
-      method: 'PUT',
-      body: { nickname: guan_nickname, email: guan_email, role: guan_role }
+    window.guan_request(guan_url, {
+      method: guan_method,
+      body: guan_body
     }).then(function (guan_data) {
       console.log('[guan] 保存用户结果：', guan_data);
-      window.guan_toast('修改用户成功');
+      window.guan_toast(guan_id ? '修改用户成功' : '新增用户成功');
       guan_close_modal();
 
       // 修改的是当前登录账号时同步本地登录态
-      if (String(guan_id) === String(guan_current.id)) {
+      if (guan_id && String(guan_id) === String(guan_current.id)) {
         var guan_me = window.guan_get_user();
         guan_me.nickname = guan_nickname;
         guan_me.email = guan_email;
@@ -149,7 +184,7 @@
         }, 400);
         return;
       }
-      guan_load_users(guan_page);
+      guan_load_users(guan_id ? guan_page : 1);
     }).catch(function (guan_error) {
       console.error('[guan] 保存用户失败：', guan_error);
       guan_form_error.textContent = guan_error.message || '保存失败';
@@ -198,6 +233,8 @@
       guan_delete_user(guan_del.dataset.del);
     }
   });
+
+  document.getElementById('guan_user_add').addEventListener('click', guan_open_create);
 
   document.getElementById('guan_user_search').addEventListener('click', function () {
     guan_keyword = document.getElementById('guan_user_kw').value.trim();
