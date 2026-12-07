@@ -52,6 +52,7 @@
 │  ├─ css/guansiyi.css       # 全站共享样式
 │  ├─ js/                    # 公共脚本与各页面脚本
 │  ├─ images/                # 本地封面、头像、横幅、图标
+│  ├─ fonts/                 # 本地 iconfont（guan_iconfont.ttf + iconfont.css）
 │  ├─ audio/                 # 本地示例音频
 │  ├─ admin/                 # 后台管理页面
 │  └─ *.html                 # 10 个前台页面
@@ -64,6 +65,7 @@
 │  ├─ .env                   # 数据库与 LLM 密钥（不入库）
 │  ├─ guan_interface.md      # 接口文档
 │  └─ guan_database.md       # 数据库构建 SQL
+├─ 24001010318-guansiyi.sql  # 数据库导出文件（8 张表 + 测试数据）
 ├─ guansiyi_prompt.md        # AI 提示词记录
 ├─ guan_start_backend.bat    # 一键启动后台
 ├─ AGENTS.md                 # 开发规则
@@ -93,7 +95,7 @@ LLM_BASE_URL=https://api.siliconflow.cn/v1
 LLM_MODEL=deepseek-ai/DeepSeek-V4-Flash
 ```
 
-3. 重建数据库：按 `backend/guan_database.md` 中的 SQL 依次执行（已包含建库、8 张表与测试数据）。
+3. 重建数据库：按 `backend/guan_database.md` 中的 SQL 依次执行（已包含建库、8 张表与测试数据），或直接导入根目录的 `24001010318-guansiyi.sql`。
 
 4. 启动服务：
 

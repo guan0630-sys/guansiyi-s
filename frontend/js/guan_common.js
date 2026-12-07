@@ -250,9 +250,9 @@
     guan_holder.innerHTML = '<footer class="guan_footer"><div class="guan_footer_inner">'
       + '<span>关斯译 · 24001010318 · 高级网页设计I 三级项目（模仿网易云音乐）</span>'
       + '<span class="guan_footer_links">'
-      + '<a href="' + guan_base + 'about.html">关于项目</a>'
-      + '<a href="' + guan_base + 'database.html">数据库测试</a>'
-      + '<a href="' + guan_base + 'admin/login.html">后台管理</a>'
+      + '<a href="' + guan_base + 'about.html"><i class="guan_iconfont guan_iconfont_star" aria-hidden="true"></i>关于项目</a>'
+      + '<a href="' + guan_base + 'database.html"><i class="guan_iconfont guan_iconfont_chart" aria-hidden="true"></i>数据库测试</a>'
+      + '<a href="' + guan_base + 'admin/login.html"><i class="guan_iconfont guan_iconfont_user" aria-hidden="true"></i>后台管理</a>'
       + '</span>'
       + '</div></footer>';
   }

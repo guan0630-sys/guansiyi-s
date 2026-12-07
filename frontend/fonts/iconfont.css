@@ -1,0 +1,64 @@
+/*
+  姓名：关斯译 | 学号：24001010318 |
+  时间：2026-12-07 | 大模型：DeepSeek-V4.1-Flash
+  说明：本地 iconfont 图标字体（字体文件 guan_iconfont.ttf 由本地脚本生成，无任何 CDN 依赖）
+*/
+
+@font-face {
+  font-family: 'guan_iconfont';
+  src: url('guan_iconfont.ttf') format('truetype');
+  font-weight: normal;
+  font-style: normal;
+  font-display: block;
+}
+
+.guan_iconfont {
+  display: inline-block;
+  font-family: 'guan_iconfont' !important;
+  font-style: normal;
+  font-weight: normal;
+  line-height: 1;
+  vertical-align: -0.125em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.guan_iconfont_music::before {
+  content: '\e001';
+}
+
+.guan_iconfont_play::before {
+  content: '\e002';
+}
+
+.guan_iconfont_search::before {
+  content: '\e003';
+}
+
+.guan_iconfont_heart::before {
+  content: '\e004';
+}
+
+.guan_iconfont_user::before {
+  content: '\e005';
+}
+
+.guan_iconfont_star::before {
+  content: '\e006';
+}
+
+.guan_iconfont_list::before {
+  content: '\e007';
+}
+
+.guan_iconfont_plus::before {
+  content: '\e008';
+}
+
+.guan_iconfont_chart::before {
+  content: '\e009';
+}
+
+.guan_iconfont_download::before {
+  content: '\e00a';
+}

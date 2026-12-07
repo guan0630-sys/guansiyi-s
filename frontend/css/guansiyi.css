@@ -4,6 +4,9 @@
   说明：全站共享样式（网易云音乐模仿项目）
 */
 
+/* 本地 iconfont 图标字体（frontend/fonts） */
+@import url('../fonts/iconfont.css');
+
 :root {
   --guan_red: #ec4141;
   --guan_red_dark: #d43c3c;
@@ -494,6 +497,30 @@ textarea {
   display: flex;
   gap: 10px;
   margin-top: auto;
+}
+
+.guan_side_quick {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--guan_border);
+}
+
+.guan_side_quick a {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: var(--guan_text_2);
+  font-size: 13px;
+}
+
+.guan_side_quick a:hover {
+  color: var(--guan_red);
+}
+
+.guan_side_quick .guan_iconfont {
+  font-size: 14px;
 }
 
 .guan_side_note {
@@ -1902,6 +1929,12 @@ textarea {
 .guan_footer_links {
   display: flex;
   gap: 16px;
+}
+
+.guan_footer_links .guan_iconfont {
+  margin-right: 5px;
+  font-size: 13px;
+  vertical-align: 0;
 }
 
 .guan_footer_links a:hover {

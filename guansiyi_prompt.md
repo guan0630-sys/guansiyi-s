@@ -83,3 +83,11 @@
 ```
 
 产出：`frontend/css/guansiyi.css`、`frontend/js/guan_common.js`、`frontend/index.html`、`frontend/js/guan_index.js`。
+
+## 2026-12-07 14:36:25 | DeepSeek-V4.1-Flash
+
+```text
+大作业其实就是三级项目，你看看第一个word和第二个word里面的内容代码都符合了吗，尤其是得分点都做到了吗，图片是老师在群里发的，我也不知道是啥你看看有用吗，做完了告诉我
+```
+
+产出：对照指导书 20 项评分标准完成自查；补充本地 `frontend/fonts/guan_iconfont.ttf` 与 `iconfont.css` 并在侧栏快捷入口、页脚使用；补齐 `index.html` 静态入口链接；导出 `24001010318-guansiyi.sql`；同步更新 README 目录说明。
