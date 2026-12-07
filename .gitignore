@@ -18,6 +18,10 @@ docs/reference/
 *.log
 npm-debug.log*
 
+# 编辑器 / 项目管理目录
+.workbuddy/
+.trae/
+
 # 系统文件
 .DS_Store
 Thumbs.db

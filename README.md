@@ -62,13 +62,14 @@
 │  ├─ middleware/            # JWT 鉴权
 │  ├─ routes/                # /api 路由
 │  ├─ utils/                 # 统一响应
-│  ├─ .env                   # 数据库与 LLM 密钥（不入库）
-│  ├─ guan_interface.md      # 接口文档
-│  └─ guan_database.md       # 数据库构建 SQL
-├─ 24001010318-guansiyi.sql  # 数据库导出文件（8 张表 + 测试数据）
-├─ guansiyi_prompt.md        # AI 提示词记录
+│  └─ .env                   # 数据库与 LLM 密钥（不入库，见 .env.example）
+├─ 24001010318-关斯译.sql          # 数据库导出文件（8 张表 + 测试数据）
+├─ 24001010318-关斯译-prompt.md    # 提示词记录（≥10 条：时间 / 全文 / 模型 / 产出）
+├─ 24001010318-关斯译-interface.md # 接口文档（路径 / 方法 / 请求参数 / 响应示例）
+├─ 24001010318-关斯译-database.md  # 数据库文档（建库建表 SQL + 每表测试数据，可重建）
+├─ 24001010318-关斯译.docx / .pdf  # 项目报告
 ├─ guan_start_backend.bat    # 一键启动后台
-├─ AGENTS.md                 # 开发规则
+├─ agents.md                 # 项目规则（命名约定 / 目录约定 / 代码风格）
 └─ README.md
 ```
 
@@ -95,7 +96,9 @@ LLM_BASE_URL=https://api.siliconflow.cn/v1
 LLM_MODEL=deepseek-ai/DeepSeek-V4-Flash
 ```
 
-3. 重建数据库：按 `backend/guan_database.md` 中的 SQL 依次执行（已包含建库、8 张表与测试数据），或直接导入根目录的 `24001010318-guansiyi.sql`。
+3. 重建数据库：按 `24001010318-关斯译-database.md` 中的 SQL 依次执行（已包含建库、8 张表与测试数据），或直接导入根目录的 `24001010318-关斯译.sql`。
+
+> `DB_PORT` 请按你本机 MySQL 的实际端口填写（本项目为 3307，MySQL 默认是 3306）；`DB_USER` / `DB_PASSWORD` 同样改成你本机的账号密码。
 
 4. 启动服务：
 
@@ -116,7 +119,7 @@ npm start
 ## 六、数据与接口
 
 - 数据库：`guan_music`，8 张表（用户、歌手、专辑、歌曲、歌单、歌单歌曲、收藏、播放历史），每表不少于 8 条测试数据。
-- 接口：统一前缀 `/api`，统一响应 `{ code, msg, data }`，共 20+ 个接口，详见 `backend/guan_interface.md`。
+- 接口：统一前缀 `/api`，统一响应 `{ code, msg, data }`，共 30 个接口，详见 `24001010318-关斯译-interface.md`。
 - 鉴权：JWT + bcrypt 密码哈希；后台接口需管理员角色，未授权返回 401/403。
 
 ## 七、LLM 能力
@@ -125,8 +128,14 @@ npm start
 
 > 安全提示：请勿把 `.env`、`.private/` 提交到仓库；如密钥曾在其他位置暴露，请及时到平台轮换。
 
-## 八、开发记录
+## 八、开发记录与提交物
 
-- `guansiyi_prompt.md`：按时间追加提示词与模型记录。
-- `backend/guan_interface.md`：接口路径、参数、响应示例与修改时间。
-- `backend/guan_database.md`：建库、建表、测试数据 SQL，可仅凭该文件重建数据库。
+| 提交物 | 仓库内文件 | 说明 |
+| --- | --- | --- |
+| 提示词记录 | `24001010318-关斯译-prompt.md` | 按时间追加：时间 / 提示词全文 / 模型名称 / 产出 |
+| 接口文档 | `24001010318-关斯译-interface.md` | 路径 / 方法 / 请求参数示例 / 响应 JSON 示例 / 修改时间 |
+| 数据库文档 | `24001010318-关斯译-database.md` | 建库建表与测试数据 SQL，仅凭该文件即可重建 |
+| 数据库导出 | `24001010318-关斯译.sql` | 8 张表结构与测试数据 |
+| 项目报告 | `24001010318-关斯译.docx` / `.pdf` | 含 Git 链接、原型稿、运行截图、AI 使用说明 |
+| 演示视频 | `24001010318-关斯译.mp4` | 见 Release 附件（1–3 分钟） |
+| 项目规则 | `agents.md` | 命名约定、目录约定、代码风格、记录约定 |
