@@ -141,17 +141,6 @@
             + ' data-category="' + window.guan_escape(guan_item.category) + '">'
             + window.guan_escape(guan_item.category) + '</a>';
         }).join('<span class="guan_netease_tab_line">|</span>');
-
-        var guan_links = guan_holder.querySelectorAll('a');
-        guan_links.forEach(function (guan_link) {
-          guan_link.addEventListener('click', function () {
-            guan_links.forEach(function (guan_item) {
-              guan_item.classList.remove('guan_is_active');
-            });
-            guan_link.classList.add('guan_is_active');
-            guan_load_playlists(guan_link.dataset.category);
-          });
-        });
       })
       .catch(function (guan_error) {
         console.error('[guan] 歌单分类加载失败：', guan_error);
@@ -258,30 +247,6 @@
     guan_holder.innerHTML = guan_lists.map(function (guan_item) {
       return guan_toplist_column_html(guan_item.title, guan_item.color, guan_item.songs);
     }).join('');
-
-    guan_holder.querySelectorAll('.guan_netease_toplist_row').forEach(function (guan_row) {
-      guan_row.addEventListener('click', function () {
-        var guan_song = guan_find_song(guan_row.dataset.songId);
-        if (guan_song) {
-          window.guan_play_song(guan_song);
-        }
-      });
-    });
-
-    guan_holder.querySelectorAll('.guan_netease_toplist_play').forEach(function (guan_btn) {
-      guan_btn.addEventListener('click', function () {
-        var guan_song = guan_find_song(guan_btn.dataset.songId);
-        if (guan_song) {
-          window.guan_play_song(guan_song);
-        }
-      });
-    });
-
-    guan_holder.querySelectorAll('.guan_netease_toplist_add').forEach(function (guan_btn) {
-      guan_btn.addEventListener('click', function () {
-        window.guan_toast('已加入播放列表（演示）');
-      });
-    });
   }
 
   function guan_load_songs() {
@@ -408,14 +373,11 @@
   document.addEventListener('DOMContentLoaded', function () {
     window.guan_init_layout('discover');
     guan_render_login_panel();
-    guan_init_banner();
     guan_init_particles();
     guan_init_tabs();
     guan_load_playlists('全部');
     guan_load_albums();
-    guan_init_album_arrows();
     guan_load_songs();
     guan_load_artists();
-    guan_init_back_top();
   });
 })();

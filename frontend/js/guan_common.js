@@ -229,11 +229,11 @@
     } else {
       var guan_links = [
         { key: 'index', href: 'index.html', text: '发现音乐' },
-        { key: 'discover', href: 'discover.html', text: '发现音乐（模仿）' },
         { key: 'playlist', href: 'playlist.html', text: '歌单' },
         { key: 'artist', href: 'artist.html', text: '歌手' },
         { key: 'profile', href: 'profile.html', text: '我的音乐' },
-        { key: 'about', href: 'about.html', text: '关于' }
+        { key: 'about', href: 'about.html', text: '关于' },
+        { key: 'discover', href: 'discover.html', text: '发现音乐（模仿）' }
       ];
 
       var guan_nav_html = guan_links.map(function (guan_item) {
