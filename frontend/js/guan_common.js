@@ -195,8 +195,8 @@
 
     return '<header class="guan_header guan_netease_header">'
       + '<div class="guan_netease_header_main"><div class="guan_netease_header_inner">'
-      + '<a class="guan_netease_logo" href="' + guan_base + 'index.html">'
-      + '<span class="guan_netease_logo_icon"><i class="guan_iconfont guan_iconfont_music" aria-hidden="true"></i></span>'
+      + '<a class="guan_netease_logo" href="' + guan_base + 'discover.html">'
+      + '<span class="guan_netease_logo_icon"><img src="' + guan_base + 'images/netease-logo.png" alt=""></span>'
       + '<span>网易云音乐</span></a>'
       + '<nav class="guan_netease_nav">' + guan_nav_html + '</nav>'
       + '<form class="guan_netease_search" id="guan_header_search">'
@@ -229,6 +229,7 @@
     } else {
       var guan_links = [
         { key: 'index', href: 'index.html', text: '发现音乐' },
+        { key: 'discover', href: 'discover.html', text: '发现音乐（模仿）' },
         { key: 'playlist', href: 'playlist.html', text: '歌单' },
         { key: 'artist', href: 'artist.html', text: '歌手' },
         { key: 'profile', href: 'profile.html', text: '我的音乐' },
@@ -313,7 +314,7 @@
       + '<p class="guan_netease_footer_meta">廉正举报 不良信息举报邮箱：51jubao@service.netease.com</p>'
       + '<p class="guan_netease_footer_meta">互联网宗教信息服务许可证：浙（2022）0000120 增值电信业务经营许可证：浙B2-20150198 粤B2-20090191-18 浙ICP备15006616号-4</p>'
       + '<p class="guan_netease_footer_meta">网易公司版权所有©1997-2026 杭州乐读科技有限公司运营 浙网文[2024] 0900-042号</p>'
-      + '<p class="guan_netease_footer_course"><a href="' + guan_base + 'about.html">关于项目</a> · <a href="' + guan_base + 'database.html">数据库测试</a> · <a href="' + guan_base + 'admin/login.html">后台管理</a> · 关斯译 24001010318</p>'
+      + '<p class="guan_netease_footer_course"><a href="' + guan_base + 'index.html">返回原版首页</a> · <a href="' + guan_base + 'about.html">关于项目</a> · <a href="' + guan_base + 'database.html">数据库测试</a> · <a href="' + guan_base + 'admin/login.html">后台管理</a> · 关斯译 24001010318</p>'
       + '</div></footer>';
   }
 

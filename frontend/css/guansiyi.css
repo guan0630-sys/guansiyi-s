@@ -2131,10 +2131,18 @@ textarea {
   width: 34px;
   height: 34px;
   margin-right: 10px;
+  overflow: hidden;
   border-radius: 50%;
-  background: #c20c0c;
+  background: #242424;
   color: #fff;
   font-size: 20px;
+}
+
+.guan_netease_logo_icon img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 .guan_netease_logo > span:last-child {

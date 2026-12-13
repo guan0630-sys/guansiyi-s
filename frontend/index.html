@@ -2,7 +2,7 @@
 <html lang="zh-CN">
 <!--
   姓名：关斯译 | 学号：24001010318 |
-  时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
+  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
 -->
 <head>
   <meta charset="UTF-8">
@@ -11,38 +11,38 @@
   <title>发现音乐 - 网易云音乐（模仿版）</title>
   <link rel="stylesheet" href="css/guansiyi.css">
 </head>
-<body class="guan_body guan_home_page">
+<body class="guan_body">
   <div id="guan_header"></div>
 
-  <main class="guan_main guan_netease_main">
-    <div class="guan_netease_wrap">
-      <section class="guan_netease_top">
+  <main class="guan_main">
+    <div class="guan_container">
+      <section class="guan_home_top">
         <div class="guan_banner" id="guan_banner">
           <div class="guan_banner_slide guan_is_active">
-            <div class="guan_netease_banner_bg"></div>
+            <img class="guan_banner_img" src="images/banners/banner-1.jpg" alt="每日推荐">
             <div class="guan_banner_mask"></div>
-            <div class="guan_banner_text guan_netease_banner_text">
-              <p class="guan_netease_banner_en">deca joins</p>
-              <p class="guan_netease_banner_cn">全新演奏专辑</p>
-              <p class="guan_netease_banner_en">SPACED [01]</p>
+            <div class="guan_banner_text">
+              <span class="guan_banner_label">每日推荐</span>
+              <h1 class="guan_banner_title">把喜欢的歌，留在云村</h1>
+              <p class="guan_banner_sub">根据你的口味，每天推荐 30 首值得单曲循环的歌</p>
             </div>
           </div>
           <div class="guan_banner_slide">
-            <img class="guan_banner_img guan_netease_banner_img" src="images/banners/banner-2.jpg" alt="">
+            <img class="guan_banner_img" src="images/banners/banner-2.jpg" alt="新歌首发">
             <div class="guan_banner_mask"></div>
-            <div class="guan_banner_text guan_netease_banner_text">
-              <p class="guan_netease_banner_en">NEW RELEASE</p>
-              <p class="guan_netease_banner_cn">第一时间，听见新鲜</p>
-              <p class="guan_netease_banner_sub">华语、欧美、日韩新歌持续更新</p>
+            <div class="guan_banner_text">
+              <span class="guan_banner_label">新歌首发</span>
+              <h2 class="guan_banner_title">第一时间，听见新鲜</h2>
+              <p class="guan_banner_sub">华语、欧美、日韩新歌持续更新，总有一首适合此刻</p>
             </div>
           </div>
           <div class="guan_banner_slide">
-            <img class="guan_banner_img guan_netease_banner_img" src="images/banners/banner-3.jpg" alt="">
+            <img class="guan_banner_img" src="images/banners/banner-3.jpg" alt="热歌榜">
             <div class="guan_banner_mask"></div>
-            <div class="guan_banner_text guan_netease_banner_text">
-              <p class="guan_netease_banner_en">HOT CHART</p>
-              <p class="guan_netease_banner_cn">此刻，大家都在听</p>
-              <p class="guan_netease_banner_sub">实时更新的云音乐热歌榜</p>
+            <div class="guan_banner_text">
+              <span class="guan_banner_label">热歌榜</span>
+              <h2 class="guan_banner_title">此刻，大家都在听</h2>
+              <p class="guan_banner_sub">实时更新的云音乐热歌榜，看看哪首歌正在被循环</p>
             </div>
           </div>
           <canvas class="guan_banner_canvas" id="guan_banner_canvas"></canvas>
@@ -55,94 +55,58 @@
           </div>
         </div>
 
-        <aside class="guan_netease_download">
-          <div class="guan_netease_phone">
-            <div class="guan_netease_phone_screen">
-              <img src="images/covers/playlist-18428485896.jpg" alt="客户端预览">
-              <span>听见好时光</span>
+        <aside class="guan_side_panel">
+          <h2 class="guan_side_title">欢迎来到云村</h2>
+          <div id="guan_side_auth">
+            <p class="guan_side_text">登录后可以收藏歌单、记录播放历史，并解锁专属的 AI 乐评。</p>
+            <div class="guan_side_actions">
+              <a class="guan_btn guan_btn_primary" href="login.html">立即登录</a>
+              <a class="guan_btn" href="register.html">注册账号</a>
+            </div>
+            <div class="guan_side_quick">
+              <a href="search.html"><i class="guan_iconfont guan_iconfont_search" aria-hidden="true"></i>搜索</a>
+              <a href="profile.html"><i class="guan_iconfont guan_iconfont_user" aria-hidden="true"></i>个人中心</a>
+              <a href="about.html"><i class="guan_iconfont guan_iconfont_star" aria-hidden="true"></i>关于</a>
+              <a href="database.html"><i class="guan_iconfont guan_iconfont_chart" aria-hidden="true"></i>数据库测试</a>
             </div>
           </div>
-          <a class="guan_netease_download_btn" href="about.html">
-            <i class="guan_iconfont guan_iconfont_download" aria-hidden="true"></i>下载客户端
-          </a>
-          <p class="guan_netease_download_tip">电脑/平板/手机/电视/汽车/音箱/手表多终端</p>
+          <p class="guan_side_note">本页面为《高级网页设计I》三级项目，模仿网易云音乐 PC 端界面，仅用于课程学习。</p>
         </aside>
       </section>
 
-      <div class="guan_netease_content">
-        <div class="guan_netease_left">
-          <section class="guan_netease_section">
-            <div class="guan_netease_section_head">
-              <h2 class="guan_netease_section_title">热门推荐</h2>
-              <div class="guan_netease_tabs" id="guan_home_tabs"></div>
-              <a class="guan_netease_more" href="playlist.html">更多 <span>›</span></a>
-            </div>
-            <div class="guan_netease_cards" id="guan_home_playlists">
-              <div class="guan_empty">正在加载歌单…</div>
-            </div>
-          </section>
-
-          <section class="guan_netease_section">
-            <div class="guan_netease_section_head">
-              <h2 class="guan_netease_section_title">新碟上架</h2>
-              <a class="guan_netease_more" href="playlist.html">更多 <span>›</span></a>
-            </div>
-            <div class="guan_netease_album_box">
-              <button class="guan_netease_album_arrow guan_is_left" id="guan_album_prev" type="button" aria-label="上一组">‹</button>
-              <div class="guan_netease_album_viewport">
-                <div class="guan_netease_albums" id="guan_home_albums">
-                  <div class="guan_empty">正在加载专辑…</div>
-                </div>
-              </div>
-              <button class="guan_netease_album_arrow guan_is_right" id="guan_album_next" type="button" aria-label="下一组">›</button>
-            </div>
-          </section>
-
-          <section class="guan_netease_section">
-            <div class="guan_netease_section_head">
-              <h2 class="guan_netease_section_title">榜单</h2>
-              <a class="guan_netease_more" href="playlist.html">更多 <span>›</span></a>
-            </div>
-            <div class="guan_netease_toplist" id="guan_home_toplist">
-              <div class="guan_empty">正在加载榜单…</div>
-            </div>
-          </section>
+      <section class="guan_section">
+        <div class="guan_section_head">
+          <h2 class="guan_section_title">推荐歌单</h2>
+          <a class="guan_section_more" href="playlist.html">更多歌单 ›</a>
         </div>
+        <div class="guan_grid" id="guan_home_playlists">
+          <div class="guan_empty">正在加载歌单…</div>
+        </div>
+      </section>
 
-        <aside class="guan_netease_sidebar">
-          <div class="guan_netease_vip">
-            <div class="guan_netease_vip_head">
-              <strong>黑胶VIP</strong>
-              <a href="about.html">优惠购买</a>
-            </div>
-            <p>立享超21项专属特权</p>
-          </div>
+      <section class="guan_section">
+        <div class="guan_section_head">
+          <h2 class="guan_section_title">新歌推荐</h2>
+          <a class="guan_section_more" href="playlist.html">发现更多 ›</a>
+        </div>
+        <div class="guan_song_list" id="guan_home_songs">
+          <div class="guan_empty">正在加载歌曲…</div>
+        </div>
+      </section>
 
-          <div class="guan_netease_login" id="guan_home_login_panel"></div>
-
-          <div class="guan_netease_side_block">
-            <div class="guan_netease_side_head">
-              <span>入驻歌手</span>
-              <a href="artist.html">查看全部 &gt;</a>
-            </div>
-            <div class="guan_netease_artist_list" id="guan_home_artists_in"></div>
-            <a class="guan_netease_apply" href="about.html">申请成为网易音乐人</a>
-          </div>
-
-          <div class="guan_netease_side_block">
-            <div class="guan_netease_side_head">
-              <span>热门主播</span>
-              <a href="artist.html">查看全部 &gt;</a>
-            </div>
-            <div class="guan_netease_artist_list" id="guan_home_artists_hot"></div>
-          </div>
-        </aside>
-      </div>
+      <section class="guan_section">
+        <div class="guan_section_head">
+          <h2 class="guan_section_title">热门歌手</h2>
+          <a class="guan_section_more" href="artist.html">全部歌手 ›</a>
+        </div>
+        <div class="guan_artist_grid" id="guan_home_artists">
+          <div class="guan_empty">正在加载歌手…</div>
+        </div>
+      </section>
     </div>
   </main>
 
   <div id="guan_footer"></div>
-  <button class="guan_back_top" id="guan_back_top" type="button" aria-label="返回顶部">↑</button>
 
   <script src="js/guan_common.js"></script>
   <script src="js/guan_index.js"></script>
