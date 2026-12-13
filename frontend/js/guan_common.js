@@ -1,6 +1,6 @@
 /**
  * 姓名：关斯译 | 学号：24001010318 |
- * 时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+ * 时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
  * 说明：全站公共脚本（导航、页脚、播放器、请求封装、工具函数）
  */
 (function () {
@@ -178,36 +178,80 @@
       + '</div>';
   }
 
+  // 首页专用：高精度还原网易云音乐 PC 端顶部导航与红色子导航
+  function guan_home_header_html() {
+    var guan_links = [
+      { href: 'index.html', text: '发现音乐', active: true },
+      { href: 'profile.html', text: '我的音乐' },
+      { href: 'playlist.html', text: '关注' },
+      { href: 'about.html', text: '商城' },
+      { href: 'artist.html', text: '音乐人' },
+      { href: 'about.html', text: '云推歌' },
+      { href: 'about.html', text: '下载客户端' }
+    ];
+    var guan_nav_html = guan_links.map(function (guan_item) {
+      return '<a class="' + (guan_item.active ? 'guan_is_active' : '') + '" href="' + guan_base + guan_item.href + '">' + guan_item.text + '</a>';
+    }).join('');
+
+    return '<header class="guan_header guan_netease_header">'
+      + '<div class="guan_netease_header_main"><div class="guan_netease_header_inner">'
+      + '<a class="guan_netease_logo" href="' + guan_base + 'index.html">'
+      + '<span class="guan_netease_logo_icon"><i class="guan_iconfont guan_iconfont_music" aria-hidden="true"></i></span>'
+      + '<span>网易云音乐</span></a>'
+      + '<nav class="guan_netease_nav">' + guan_nav_html + '</nav>'
+      + '<form class="guan_netease_search" id="guan_header_search">'
+      + '<i class="guan_iconfont guan_iconfont_search" aria-hidden="true"></i>'
+      + '<input id="guan_header_kw" type="search" placeholder="音乐/视频/电台/用户">'
+      + '</form>'
+      + '<div class="guan_netease_header_right">'
+      + '<a class="guan_netease_creator" href="' + guan_base + 'admin/login.html">创作者中心</a>'
+      + '<span class="guan_netease_header_line"></span>'
+      + '<div class="guan_header_user">' + guan_user_area_html() + '</div>'
+      + '</div></div></div>'
+      + '<div class="guan_netease_subnav"><div class="guan_netease_subnav_inner">'
+      + '<a class="guan_is_active" href="' + guan_base + 'index.html">推荐</a>'
+      + '<a href="' + guan_base + 'playlist.html">排行榜</a>'
+      + '<a href="' + guan_base + 'playlist.html">歌单</a>'
+      + '<a href="' + guan_base + 'artist.html">主播</a>'
+      + '<a href="' + guan_base + 'artist.html">歌手</a>'
+      + '<a href="' + guan_base + 'playlist.html">新碟上架</a>'
+      + '</div></div></header>';
+  }
+
   function guan_render_header(guan_active) {
     var guan_holder = document.getElementById('guan_header');
     if (!guan_holder) {
       return;
     }
 
-    var guan_links = [
-      { key: 'index', href: 'index.html', text: '发现音乐' },
-      { key: 'playlist', href: 'playlist.html', text: '歌单' },
-      { key: 'artist', href: 'artist.html', text: '歌手' },
-      { key: 'profile', href: 'profile.html', text: '我的音乐' },
-      { key: 'about', href: 'about.html', text: '关于' }
-    ];
+    if (document.body.classList.contains('guan_home_page')) {
+      guan_holder.innerHTML = guan_home_header_html();
+    } else {
+      var guan_links = [
+        { key: 'index', href: 'index.html', text: '发现音乐' },
+        { key: 'playlist', href: 'playlist.html', text: '歌单' },
+        { key: 'artist', href: 'artist.html', text: '歌手' },
+        { key: 'profile', href: 'profile.html', text: '我的音乐' },
+        { key: 'about', href: 'about.html', text: '关于' }
+      ];
 
-    var guan_nav_html = guan_links.map(function (guan_item) {
-      return '<a class="guan_nav_link' + (guan_active === guan_item.key ? ' guan_is_active' : '') + '" href="' + guan_base + guan_item.href + '">' + guan_item.text + '</a>';
-    }).join('');
+      var guan_nav_html = guan_links.map(function (guan_item) {
+        return '<a class="guan_nav_link' + (guan_active === guan_item.key ? ' guan_is_active' : '') + '" href="' + guan_base + guan_item.href + '">' + guan_item.text + '</a>';
+      }).join('');
 
-    guan_holder.innerHTML = '<header class="guan_header"><div class="guan_header_inner">'
-      + '<a class="guan_logo" href="' + guan_base + 'index.html">'
-      + '<span class="guan_logo_disc">' + window.guan_icon('music') + '</span>'
-      + '<span class="guan_logo_text">网易云音乐<small>模仿版</small></span>'
-      + '</a>'
-      + '<nav class="guan_nav">' + guan_nav_html + '</nav>'
-      + '<form class="guan_search" id="guan_header_search">'
-      + '<input class="guan_search_input" id="guan_header_kw" type="search" placeholder="搜索歌曲、歌手、歌单">'
-      + '<button class="guan_search_btn" type="submit" aria-label="搜索">' + window.guan_icon('search') + '</button>'
-      + '</form>'
-      + '<div class="guan_header_user">' + guan_user_area_html() + '</div>'
-      + '</div></header>';
+      guan_holder.innerHTML = '<header class="guan_header"><div class="guan_header_inner">'
+        + '<a class="guan_logo" href="' + guan_base + 'index.html">'
+        + '<span class="guan_logo_disc">' + window.guan_icon('music') + '</span>'
+        + '<span class="guan_logo_text">网易云音乐<small>模仿版</small></span>'
+        + '</a>'
+        + '<nav class="guan_nav">' + guan_nav_html + '</nav>'
+        + '<form class="guan_search" id="guan_header_search">'
+        + '<input class="guan_search_input" id="guan_header_kw" type="search" placeholder="搜索歌曲、歌手、歌单">'
+        + '<button class="guan_search_btn" type="submit" aria-label="搜索">' + window.guan_icon('search') + '</button>'
+        + '</form>'
+        + '<div class="guan_header_user">' + guan_user_area_html() + '</div>'
+        + '</div></header>';
+    }
 
     var guan_search = document.getElementById('guan_header_search');
     guan_search.addEventListener('submit', function (guan_event) {
@@ -242,9 +286,44 @@
     }
   }
 
+  // 首页专用：高精度还原网易云音乐 PC 端页脚
+  function guan_home_footer_html() {
+    var guan_services = [
+      { icon: 'music', text: '云村交易所' },
+      { icon: 'star', text: 'X Studio歌手' },
+      { icon: 'user', text: '用户认证' },
+      { icon: 'play', text: '天音AI写歌' },
+      { icon: 'download', text: '云推歌' },
+      { icon: 'heart', text: '赞赏' }
+    ];
+    var guan_service_html = guan_services.map(function (guan_item) {
+      return '<a class="guan_netease_footer_service" href="' + guan_base + 'about.html">'
+        + '<span class="guan_netease_service_icon"><i class="guan_iconfont guan_iconfont_' + guan_item.icon + '" aria-hidden="true"></i></span>'
+        + '<span>' + guan_item.text + '</span></a>';
+    }).join('');
+
+    var guan_links = ['服务条款', '隐私政策', '儿童隐私政策', '版权投诉', '投资者关系', '广告合作', '联系我们'];
+    var guan_link_html = guan_links.map(function (guan_text) {
+      return '<a href="' + guan_base + 'about.html">' + guan_text + '</a>';
+    }).join('<span>|</span>');
+
+    return '<footer class="guan_netease_footer"><div class="guan_netease_footer_inner">'
+      + '<div class="guan_netease_footer_services">' + guan_service_html + '</div>'
+      + '<div class="guan_netease_footer_links">' + guan_link_html + '</div>'
+      + '<p class="guan_netease_footer_meta">廉正举报 不良信息举报邮箱：51jubao@service.netease.com</p>'
+      + '<p class="guan_netease_footer_meta">互联网宗教信息服务许可证：浙（2022）0000120 增值电信业务经营许可证：浙B2-20150198 粤B2-20090191-18 浙ICP备15006616号-4</p>'
+      + '<p class="guan_netease_footer_meta">网易公司版权所有©1997-2026 杭州乐读科技有限公司运营 浙网文[2024] 0900-042号</p>'
+      + '<p class="guan_netease_footer_course"><a href="' + guan_base + 'about.html">关于项目</a> · <a href="' + guan_base + 'database.html">数据库测试</a> · <a href="' + guan_base + 'admin/login.html">后台管理</a> · 关斯译 24001010318</p>'
+      + '</div></footer>';
+  }
+
   function guan_render_footer() {
     var guan_holder = document.getElementById('guan_footer');
     if (!guan_holder) {
+      return;
+    }
+    if (document.body.classList.contains('guan_home_page')) {
+      guan_holder.innerHTML = guan_home_footer_html();
       return;
     }
     guan_holder.innerHTML = '<footer class="guan_footer"><div class="guan_footer_inner">'

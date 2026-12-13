@@ -1,6 +1,6 @@
 /*
   姓名：关斯译 | 学号：24001010318 |
-  时间：2026-12-03 | 大模型：DeepSeek-V4.1-Flash
+  时间：2026-12-14 | 大模型：DeepSeek-V4.1-Flash
   说明：全站共享样式（网易云音乐模仿项目）
 */
 
@@ -2075,4 +2075,1174 @@ textarea {
   .guan_admin_main {
     margin-left: 0;
   }
+}
+
+/* ============================================================
+   首页高精度还原：网易云音乐 PC 端（music.163.com）
+   仅在 body.guan_home_page 下生效，不影响其他页面
+   ============================================================ */
+.guan_home_page {
+  min-width: 1000px;
+  padding-bottom: 53px;
+  background: #f5f5f5;
+}
+
+.guan_home_page .guan_main {
+  padding: 0;
+}
+
+.guan_netease_wrap {
+  width: 980px;
+  margin: 0 auto;
+}
+
+/* ---------- 顶部导航 ---------- */
+.guan_netease_header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: #242424;
+  box-shadow: none;
+}
+
+.guan_netease_header_main {
+  background: #242424;
+}
+
+.guan_netease_header_inner {
+  display: flex;
+  align-items: center;
+  width: 980px;
+  height: 70px;
+  margin: 0 auto;
+}
+
+.guan_netease_logo {
+  display: flex;
+  align-items: center;
+  width: 176px;
+  flex-shrink: 0;
+}
+
+.guan_netease_logo_icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  border-radius: 50%;
+  background: #c20c0c;
+  color: #fff;
+  font-size: 20px;
+}
+
+.guan_netease_logo > span:last-child {
+  color: #fff;
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.guan_netease_nav {
+  display: flex;
+  align-items: stretch;
+  height: 70px;
+}
+
+.guan_netease_nav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  color: #ccc;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.guan_netease_nav a:hover,
+.guan_netease_nav a.guan_is_active {
+  background: #000;
+  color: #fff;
+}
+
+.guan_netease_nav a.guan_is_active::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: #c20c0c;
+}
+
+.guan_netease_nav a.guan_is_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  border: 5px solid transparent;
+  border-top-color: #c20c0c;
+  transform: translateX(-50%);
+}
+
+.guan_netease_search {
+  display: flex;
+  align-items: center;
+  width: 158px;
+  height: 32px;
+  margin-left: auto;
+  padding: 0 10px;
+  border-radius: 16px;
+  background: #fff;
+}
+
+.guan_netease_search .guan_iconfont {
+  color: #999;
+  font-size: 14px;
+}
+
+.guan_netease_search input {
+  flex: 1;
+  min-width: 0;
+  margin-left: 6px;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: #333;
+  font-size: 12px;
+}
+
+.guan_netease_search input::placeholder {
+  color: #999;
+}
+
+.guan_netease_header_right {
+  display: flex;
+  align-items: center;
+  margin-left: 18px;
+  flex-shrink: 0;
+}
+
+.guan_netease_creator {
+  color: #ccc;
+  font-size: 12px;
+}
+
+.guan_netease_creator:hover {
+  color: #fff;
+}
+
+.guan_netease_header_line {
+  width: 1px;
+  height: 14px;
+  margin: 0 12px;
+  background: #4a4a4a;
+}
+
+.guan_netease_header_right .guan_user_entry {
+  color: #ccc;
+  font-size: 12px;
+}
+
+.guan_netease_header_right .guan_user_entry + .guan_user_entry {
+  display: none;
+}
+
+.guan_netease_header_right .guan_user_avatar_btn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.guan_netease_header_right .guan_user_avatar {
+  width: 26px;
+  height: 26px;
+}
+
+.guan_netease_header_right .guan_user_name {
+  color: #ccc;
+  font-size: 12px;
+}
+
+.guan_netease_header_right .guan_user_menu {
+  top: 34px;
+}
+
+.guan_netease_subnav {
+  height: 35px;
+  background: #c20c0c;
+}
+
+.guan_netease_subnav_inner {
+  display: flex;
+  align-items: stretch;
+  width: 980px;
+  height: 35px;
+  margin: 0 auto;
+}
+
+.guan_netease_subnav a {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 0 18px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.guan_netease_subnav a:hover,
+.guan_netease_subnav a.guan_is_active {
+  background: #a40000;
+}
+
+.guan_netease_subnav a.guan_is_active::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -5px;
+  border: 5px solid transparent;
+  border-top-color: #a40000;
+  transform: translateX(-50%);
+}
+
+/* ---------- 轮播与下载面板 ---------- */
+.guan_netease_top {
+  display: flex;
+  width: 980px;
+  height: 285px;
+  margin: 0 auto;
+}
+
+.guan_home_page .guan_banner {
+  width: 730px;
+  height: 285px;
+  border-radius: 0;
+  background: #e9e9e9;
+}
+
+.guan_home_page .guan_netease_banner_img {
+  filter: grayscale(1) brightness(1.6) contrast(0.72);
+  object-fit: cover;
+}
+
+.guan_home_page .guan_banner_mask {
+  background: linear-gradient(90deg, rgba(245, 245, 245, 0.98) 0%, rgba(245, 245, 245, 0.9) 42%, rgba(245, 245, 245, 0) 70%);
+}
+
+.guan_netease_banner_bg {
+  position: absolute;
+  inset: 0;
+  background-color: #f2f2f2;
+  background-image: url('../images/banners/netease-abstract.jpg');
+  background-repeat: no-repeat;
+  background-position: right center;
+  background-size: 400px 285px;
+}
+
+.guan_netease_banner_text {
+  left: 110px;
+  top: 48px;
+  bottom: auto;
+  max-width: 430px;
+  color: #a9a9a9;
+}
+
+.guan_netease_banner_en {
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.guan_netease_banner_cn {
+  margin: 4px 0;
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.guan_netease_banner_sub {
+  margin-top: 8px;
+  color: #b5b5b5;
+  font-size: 13px;
+}
+
+.guan_home_page .guan_banner_arrow {
+  width: 30px;
+  height: 60px;
+  border-radius: 0;
+  background: transparent;
+  color: rgba(0, 0, 0, 0.18);
+  font-size: 40px;
+  font-family: Arial, sans-serif;
+}
+
+.guan_home_page .guan_banner_arrow:hover {
+  background: rgba(0, 0, 0, 0.05);
+  color: rgba(0, 0, 0, 0.35);
+}
+
+.guan_home_page .guan_banner_arrow.guan_is_left {
+  left: 0;
+}
+
+.guan_home_page .guan_banner_arrow.guan_is_right {
+  right: 0;
+}
+
+.guan_home_page .guan_banner_dots {
+  left: 50%;
+  right: auto;
+  bottom: 12px;
+  transform: translateX(-50%);
+}
+
+.guan_home_page .guan_banner_dot {
+  width: 6px;
+  height: 6px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.guan_home_page .guan_banner_dot.guan_is_active {
+  width: 6px;
+  border-radius: 50%;
+  background: #c20c0c;
+}
+
+.guan_home_page .guan_banner_canvas {
+  opacity: 0.35;
+}
+
+.guan_netease_download {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 250px;
+  height: 285px;
+  padding: 14px 20px 0;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 18%, #641b1b 0%, #2b0c0c 58%, #1b0808 100%);
+  color: #fff;
+}
+
+.guan_netease_phone {
+  width: 116px;
+  height: 172px;
+  padding: 6px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 16px;
+  background: #111;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.guan_netease_phone_screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 11px;
+  background: #222;
+}
+
+.guan_netease_phone_screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0.85;
+}
+
+.guan_netease_phone_screen span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 10px;
+  color: #fff;
+  font-size: 10px;
+  text-align: center;
+}
+
+.guan_netease_download_btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 150px;
+  height: 32px;
+  margin-top: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  border-radius: 16px;
+  color: #fff;
+  font-size: 12px;
+}
+
+.guan_netease_download_btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.guan_netease_download_tip {
+  margin-top: 7px;
+  color: rgba(255, 255, 255, 0.65);
+  font-size: 10px;
+  text-align: center;
+}
+
+/* ---------- 内容两栏 ---------- */
+.guan_netease_content {
+  display: flex;
+  align-items: stretch;
+  width: 980px;
+  margin: 0 auto;
+}
+
+.guan_netease_left {
+  width: 730px;
+  padding: 28px 20px 20px;
+  border-right: 1px solid #e1e1e1;
+  background: #fff;
+}
+
+.guan_netease_sidebar {
+  width: 250px;
+  padding: 28px 0 0 20px;
+}
+
+.guan_netease_section {
+  margin-bottom: 34px;
+}
+
+.guan_netease_section_head {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  border-bottom: 2px solid #c20c0c;
+}
+
+.guan_netease_section_title {
+  display: flex;
+  align-items: center;
+  font-size: 20px;
+  font-weight: 700;
+  color: #333;
+}
+
+.guan_netease_section_title::before {
+  content: "";
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  border: 4px solid #c20c0c;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.guan_netease_tabs {
+  display: flex;
+  align-items: center;
+  margin-left: 18px;
+  font-size: 12px;
+  color: #666;
+}
+
+.guan_netease_tabs a {
+  color: #666;
+}
+
+.guan_netease_tabs a:hover,
+.guan_netease_tabs a.guan_is_active {
+  color: #c20c0c;
+}
+
+.guan_netease_tab_line {
+  margin: 0 8px;
+  color: #ccc;
+}
+
+.guan_netease_more {
+  margin-left: auto;
+  color: #666;
+  font-size: 12px;
+}
+
+.guan_netease_more:hover {
+  color: #c20c0c;
+}
+
+.guan_netease_more span {
+  color: #c20c0c;
+  font-size: 14px;
+}
+
+/* ---------- 热门推荐卡片 ---------- */
+.guan_netease_cards {
+  display: grid;
+  grid-template-columns: repeat(4, 140px);
+  gap: 30px 0;
+  justify-content: space-between;
+  padding-top: 16px;
+}
+
+.guan_netease_card {
+  display: block;
+  width: 140px;
+}
+
+.guan_netease_card_cover {
+  position: relative;
+  width: 140px;
+  height: 140px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: #ddd;
+}
+
+.guan_netease_card_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+.guan_netease_card:hover .guan_netease_card_cover img {
+  transform: scale(1.06);
+}
+
+.guan_netease_card_mask {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.guan_netease_card_count {
+  position: absolute;
+  left: 8px;
+  bottom: 6px;
+  color: #fff;
+  font-size: 11px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6);
+}
+
+.guan_netease_card_count .guan_icon {
+  width: 12px;
+  height: 12px;
+  margin-right: 3px;
+}
+
+.guan_netease_card_play {
+  position: absolute;
+  right: 8px;
+  bottom: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.guan_netease_card:hover .guan_netease_card_play {
+  opacity: 1;
+}
+
+.guan_netease_card_play .guan_icon {
+  width: 12px;
+  height: 12px;
+}
+
+.guan_netease_card_title {
+  display: -webkit-box;
+  margin-top: 8px;
+  overflow: hidden;
+  color: #333;
+  font-size: 14px;
+  line-height: 1.4;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+}
+
+.guan_netease_card:hover .guan_netease_card_title {
+  color: #c20c0c;
+}
+
+/* ---------- 新碟上架 ---------- */
+.guan_netease_album_box {
+  position: relative;
+  margin-top: 16px;
+  padding: 18px 24px;
+  border: 1px solid #e1e1e1;
+  background: #fff;
+}
+
+.guan_netease_albums {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 22px 18px;
+}
+
+.guan_netease_album {
+  display: block;
+  min-width: 0;
+}
+
+.guan_netease_album_cover {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border: 1px solid #e6e6e6;
+  background: #eee;
+}
+
+.guan_netease_album_cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.guan_netease_album:hover .guan_netease_album_cover img {
+  transform: scale(1.05);
+}
+
+.guan_netease_album_name {
+  margin-top: 6px;
+  overflow: hidden;
+  color: #333;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_netease_album_artist {
+  margin-top: 3px;
+  overflow: hidden;
+  color: #999;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_netease_album_arrow {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #fff;
+  color: #999;
+  font-size: 20px;
+  cursor: pointer;
+  transform: translateY(-50%);
+}
+
+.guan_netease_album_arrow:hover {
+  border-color: #c20c0c;
+  color: #c20c0c;
+}
+
+.guan_netease_album_arrow.guan_is_left {
+  left: -14px;
+}
+
+.guan_netease_album_arrow.guan_is_right {
+  right: -14px;
+}
+
+/* ---------- 榜单 ---------- */
+.guan_netease_toplist {
+  display: flex;
+  margin-top: 16px;
+  border: 1px solid #e1e1e1;
+  background: #fff;
+}
+
+.guan_netease_toplist_col {
+  flex: 1;
+  min-width: 0;
+  border-right: 1px solid #e1e1e1;
+}
+
+.guan_netease_toplist_col:last-child {
+  border-right: 0;
+}
+
+.guan_netease_toplist_head {
+  display: flex;
+  align-items: center;
+  padding: 18px 14px;
+}
+
+.guan_netease_toplist_badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 100px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.guan_netease_toplist_badge.guan_is_purple {
+  background: linear-gradient(135deg, #b3a4f0, #8e7cd8);
+}
+
+.guan_netease_toplist_badge.guan_is_green {
+  background: linear-gradient(135deg, #78e0a8, #45c47c);
+}
+
+.guan_netease_toplist_badge.guan_is_blue {
+  background: linear-gradient(135deg, #86d8f0, #4db8dc);
+}
+
+.guan_netease_toplist_ops {
+  display: flex;
+  gap: 8px;
+  margin-left: 12px;
+}
+
+.guan_netease_toplist_play,
+.guan_netease_toplist_add {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border: 1px solid #d9d9d9;
+  border-radius: 50%;
+  background: #fff;
+  color: #666;
+  cursor: pointer;
+}
+
+.guan_netease_toplist_play .guan_icon,
+.guan_netease_toplist_add .guan_icon {
+  width: 11px;
+  height: 11px;
+}
+
+.guan_netease_toplist_play:hover,
+.guan_netease_toplist_add:hover {
+  border-color: #c20c0c;
+  color: #c20c0c;
+}
+
+.guan_netease_toplist_rows {
+  list-style: none;
+}
+
+.guan_netease_toplist_row {
+  display: flex;
+  align-items: center;
+  height: 30px;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+.guan_netease_toplist_row:nth-child(even) {
+  background: #f7f7f7;
+}
+
+.guan_netease_toplist_row:hover {
+  background: #f0f0f0;
+}
+
+.guan_netease_rank {
+  width: 24px;
+  color: #999;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.guan_netease_rank.guan_is_top {
+  color: #c20c0c;
+}
+
+.guan_netease_song_name {
+  overflow: hidden;
+  color: #333;
+  font-size: 12px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_netease_toplist_more {
+  display: block;
+  height: 32px;
+  border-top: 1px solid #e1e1e1;
+  color: #666;
+  font-size: 12px;
+  line-height: 32px;
+  text-align: center;
+}
+
+.guan_netease_toplist_more:hover {
+  color: #c20c0c;
+}
+
+/* ---------- 右侧栏 ---------- */
+.guan_netease_vip {
+  padding: 12px 14px;
+  border: 1px solid #e1e1e1;
+  background: linear-gradient(135deg, #f2f2f2, #e8e8e8);
+}
+
+.guan_netease_vip_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.guan_netease_vip_head strong {
+  color: #333;
+  font-size: 14px;
+}
+
+.guan_netease_vip_head a {
+  padding: 4px 10px;
+  border-radius: 12px;
+  background: #e5c07b;
+  color: #5b3a00;
+  font-size: 11px;
+}
+
+.guan_netease_vip p {
+  margin-top: 6px;
+  color: #999;
+  font-size: 11px;
+}
+
+.guan_netease_login {
+  margin-top: 14px;
+  padding: 16px 14px;
+  border: 1px solid #e1e1e1;
+  background: #fff;
+  text-align: center;
+}
+
+.guan_netease_login p {
+  color: #666;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.guan_netease_login_btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100px;
+  height: 30px;
+  margin-top: 12px;
+  border-radius: 4px;
+  background: #c20c0c;
+  color: #fff;
+  font-size: 12px;
+}
+
+.guan_netease_login_btn:hover {
+  background: #a40000;
+}
+
+.guan_netease_login_user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.guan_netease_login_user img {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.guan_netease_login_user strong {
+  display: block;
+  color: #333;
+  font-size: 13px;
+}
+
+.guan_netease_login_user span {
+  color: #999;
+  font-size: 11px;
+}
+
+.guan_netease_login_actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.guan_netease_login_actions a {
+  color: #c20c0c;
+  font-size: 12px;
+}
+
+.guan_netease_side_block {
+  margin-top: 20px;
+}
+
+.guan_netease_side_head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #e1e1e1;
+}
+
+.guan_netease_side_head span {
+  color: #333;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.guan_netease_side_head a {
+  color: #999;
+  font-size: 11px;
+}
+
+.guan_netease_artist {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #eee;
+}
+
+.guan_netease_artist img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  background: #ddd;
+}
+
+.guan_netease_artist div {
+  min-width: 0;
+}
+
+.guan_netease_artist strong {
+  display: block;
+  overflow: hidden;
+  color: #333;
+  font-size: 13px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_netease_artist span {
+  display: block;
+  margin-top: 4px;
+  overflow: hidden;
+  color: #999;
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.guan_netease_artist:hover strong {
+  color: #c20c0c;
+}
+
+.guan_netease_apply {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 30px;
+  margin-top: 14px;
+  border: 1px solid #d9d9d9;
+  background: #f7f7f7;
+  color: #666;
+  font-size: 12px;
+}
+
+/* ---------- 首页页脚 ---------- */
+.guan_home_page .guan_netease_footer {
+  margin-top: 36px;
+  padding: 34px 0 28px;
+  border-top: 1px solid #d9d9d9;
+  background: #f5f5f5;
+}
+
+.guan_netease_footer_inner {
+  width: 980px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.guan_netease_footer_services {
+  display: flex;
+  justify-content: center;
+  gap: 56px;
+  margin-bottom: 28px;
+}
+
+.guan_netease_footer_service {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #666;
+  font-size: 12px;
+}
+
+.guan_netease_service_icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid #f3a6a6;
+  border-radius: 50%;
+  color: #e26b6b;
+  font-size: 20px;
+}
+
+.guan_netease_footer_service:hover {
+  color: #c20c0c;
+}
+
+.guan_netease_footer_links {
+  color: #666;
+  font-size: 12px;
+}
+
+.guan_netease_footer_links a {
+  color: #666;
+}
+
+.guan_netease_footer_links a:hover {
+  color: #c20c0c;
+}
+
+.guan_netease_footer_links span {
+  margin: 0 8px;
+  color: #ccc;
+}
+
+.guan_netease_footer_meta {
+  margin-top: 8px;
+  color: #999;
+  font-size: 11px;
+  line-height: 1.8;
+}
+
+.guan_netease_footer_course {
+  margin-top: 14px;
+  color: #999;
+  font-size: 11px;
+}
+
+.guan_netease_footer_course a {
+  color: #666;
+}
+
+.guan_netease_footer_course a:hover {
+  color: #c20c0c;
+}
+
+/* ---------- 首页播放器 ---------- */
+.guan_home_page .guan_player {
+  height: 53px;
+  border-top: 1px solid #333;
+  background: #2b2b2b;
+  box-shadow: none;
+}
+
+.guan_home_page .guan_player_inner {
+  grid-template-columns: minmax(0, 1fr) 420px 120px;
+  gap: 20px;
+  width: 980px;
+}
+
+.guan_home_page .guan_player_cover {
+  width: 34px;
+  height: 34px;
+  border-radius: 3px;
+}
+
+.guan_home_page .guan_player_title {
+  color: #fff;
+  font-size: 12px;
+}
+
+.guan_home_page .guan_player_artist {
+  color: #999;
+  font-size: 11px;
+}
+
+.guan_home_page .guan_player_btn {
+  color: #ccc;
+}
+
+.guan_home_page .guan_player_btn:hover {
+  background: #3a3a3a;
+  color: #fff;
+}
+
+.guan_home_page .guan_player_btn.guan_is_main {
+  width: 28px;
+  height: 28px;
+  background: #d33a3a;
+}
+
+.guan_home_page .guan_player_time {
+  color: #777;
+}
+
+.guan_home_page .guan_player_progress,
+.guan_home_page .guan_player_volume {
+  height: 3px;
+  accent-color: #c20c0c;
+}
+
+.guan_home_page .guan_player_volume_box {
+  color: #999;
+}
+
+/* ---------- 返回顶部 ---------- */
+.guan_back_top {
+  position: fixed;
+  right: 40px;
+  bottom: 80px;
+  z-index: 150;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border: 1px solid #d9d9d9;
+  border-radius: 4px;
+  background: #fff;
+  color: #666;
+  font-size: 18px;
+  cursor: pointer;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+}
+
+.guan_back_top.guan_is_show {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.guan_home_page .guan_empty {
+  padding: 40px 0;
+  color: #999;
+  font-size: 12px;
+  text-align: center;
 }
