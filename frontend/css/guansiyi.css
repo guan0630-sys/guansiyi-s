@@ -2091,8 +2091,10 @@ textarea {
   padding: 0;
 }
 
-/* 模仿页仅用于视觉展示，正文与播放器不响应点击 */
+/* 模仿页仅用于视觉展示，整页不响应点击（自行使用浏览器返回） */
+.guan_home_page .guan_netease_header,
 .guan_home_page .guan_netease_main,
+.guan_home_page .guan_netease_footer,
 .guan_home_page .guan_player {
   pointer-events: none;
 }
